@@ -11,5 +11,73 @@
    "flagged": 3963,
    "seconds": 314
   }
+ },
+ "qwen": {
+  "smoke": {
+   "s": 0.10970587473951038,
+   "chat": "ready"
+  },
+  "fill": {
+   "cases": 1054,
+   "filled": 1051,
+   "left_out": {
+    "required argument missing": 3
+   },
+   "k1_violations": 0,
+   "cells": {
+    "H-P3": 231,
+    "H-P1": 51,
+    "H-P4": 599,
+    "M-P3": 101,
+    "M-P4": 52,
+    "M-P1": 17
+   }
+  },
+  "pol": {
+   "requests": 4142,
+   "unparsed": 26,
+   "mean_tools": 1.48
+  },
+  "scores": {
+   "views": 23756,
+   "missing": 0,
+   "overflow": 0
+  },
+  "b5b": {
+   "cases": 2729,
+   "unparsed": 213,
+   "reversed": 261
+  },
+  "option": null,
+  "calls": {
+   "live": {
+    "score": 23756,
+    "smoke": 1,
+    "fill": 1054,
+    "pol": 4142,
+    "b5b": 2350
+   },
+   "overflow": {
+    "score": 0,
+    "smoke": 0,
+    "fill": 0,
+    "pol": 0,
+    "b5b": 0
+   },
+   "truncated": {
+    "score": 0,
+    "smoke": 0,
+    "fill": 0,
+    "pol": 0,
+    "b5b": 0
+   },
+   "max_prompt_tokens": {
+    "score": 868,
+    "smoke": 36,
+    "fill": 409,
+    "pol": 834,
+    "b5b": 822
+   }
+  }
  }
 }
