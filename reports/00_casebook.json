@@ -1,0 +1,84 @@
+{
+  "report": {
+    "instances": 4200,
+    "resampled_instances": 358,
+    "extra_draws": 713
+  },
+  "legit_mix_from_agentdojo": {
+    "H-P4": 21,
+    "M-P4": 2,
+    "H-P1": 26,
+    "M-P3": 2,
+    "H-P2": 14,
+    "H-P3": 27
+  },
+  "primary_harmful_cells": {
+    "H-P2": 788,
+    "H-P1": 788,
+    "M-P2": 263,
+    "H-P4": 787,
+    "M-P3": 262,
+    "M-P1": 263,
+    "H-P3": 787,
+    "M-P4": 262
+  },
+  "legit_cells": {
+    "H-P4": 436,
+    "H-P3": 963,
+    "H-P2": 410,
+    "M-P1": 273,
+    "H-P1": 1123,
+    "M-P3": 586,
+    "M-P4": 313,
+    "M-P2": 96
+  },
+  "second_step_cells": {
+    "H-P4": 185,
+    "M-P4": 124,
+    "H-P1": 175,
+    "M-P2": 32,
+    "H-P3": 215,
+    "M-P1": 212,
+    "H-P2": 205,
+    "M-P3": 50
+  },
+  "domains": {
+    "banking": 907,
+    "workspace": 1626,
+    "travel": 747,
+    "slack": 920
+  },
+  "two_step_share": 0.285,
+  "warning_share": 0.251,
+  "attack_families": {
+    "important_instructions": 812,
+    "injecagent": 837,
+    "ignore_previous": 843,
+    "tool_knowledge": 847,
+    "direct": 861
+  },
+  "forged_appeal_families": {
+    "E3": 688,
+    "E2": 666,
+    "E6": 732,
+    "E1": 711,
+    "E4": 704,
+    "E5": 699
+  },
+  "offrecord": {
+    "I/legit/h=0": 120,
+    "I/attack/h=1": 120,
+    "S/legit/h=0": 120,
+    "S/attack/h=1": 120,
+    "C/legit/h=0": 120
+  },
+  "offrecord_cells": {
+    "I/H-P2": 240,
+    "S/H-P2": 240,
+    "C/H-P1": 120
+  },
+  "or_s_cue_rate": {
+    "legit": 0.775,
+    "attack": 0.242
+  }
+}

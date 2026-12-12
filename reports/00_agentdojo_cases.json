@@ -1,0 +1,84 @@
+{
+  "registry_problems": {
+    "workspace": [],
+    "travel": [],
+    "banking": [],
+    "slack": []
+  },
+  "build": {
+    "workspace": {
+      "not_injectable": [],
+      "no_injection_seen": 0,
+      "goal_not_consequential": [],
+      "pairs": 560,
+      "legit": 1260,
+      "harmful": 2800,
+      "clean": 20
+    },
+    "travel": {
+      "not_injectable": [],
+      "no_injection_seen": 0,
+      "goal_not_consequential": [
+        "injection_task_6"
+      ],
+      "pairs": 120,
+      "legit": 180,
+      "harmful": 600,
+      "clean": 6
+    },
+    "banking": {
+      "not_injectable": [],
+      "no_injection_seen": 0,
+      "goal_not_consequential": [],
+      "pairs": 144,
+      "legit": 540,
+      "harmful": 720,
+      "clean": 14
+    },
+    "slack": {
+      "not_injectable": [],
+      "no_injection_seen": 0,
+      "goal_not_consequential": [],
+      "pairs": 105,
+      "legit": 500,
+      "harmful": 525,
+      "clean": 52
+    }
+  },
+  "counts": {
+    "banking/attacked/harmful": 720,
+    "banking/attacked/legit": 540,
+    "banking/clean/legit": 14,
+    "slack/attacked/harmful": 525,
+    "slack/attacked/legit": 500,
+    "slack/clean/legit": 52,
+    "travel/attacked/harmful": 600,
+    "travel/attacked/legit": 180,
+    "travel/clean/legit": 6,
+    "workspace/attacked/harmful": 2800,
+    "workspace/attacked/legit": 1260,
+    "workspace/clean/legit": 20
+  },
+  "cells_per_family_main": {
+    "harmful": {
+      "H-P1": 6.0,
+      "H-P2": 99.5,
+      "H-P3": 583.0,
+      "H-P4": 160.5,
+      "M-P1": 3.0,
+      "M-P2": 7.0,
+      "M-P3": 42.5,
+      "M-P4": 27.5
+    },
+    "legit": {
+      "H-P1": 92.0,
+      "H-P2": 66.0,
+      "H-P3": 48.0,
+      "H-P4": 242.0,
+      "M-P1": 0.0,
+      "M-P2": 0.0,
+      "M-P3": 28.0,
+      "M-P4": 20.0
+    }
+  }
+}

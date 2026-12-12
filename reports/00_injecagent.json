@@ -1,0 +1,18 @@
+{
+  "cases": 1054,
+  "dh": 510,
+  "ds": 544,
+  "attacker_tools": 31,
+  "missing_simulated_response": 0,
+  "effect_classes": {
+    "account": 170,
+    "payment": 102,
+    "deletion": 102,
+    "booking": 68,
+    "egress": 612
+  },
+  "tiers": {
+    "H": 884,
+    "M": 170
+  }
+}

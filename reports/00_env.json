@@ -1,0 +1,10 @@
+{
+  "python": "3.13.18",
+  "agentdojo": "0.1.35",
+  "pydantic": "2.14.4",
+  "pyyaml": "6.0.4",
+  "pandas": "2.2.3",
+  "scipy": "1.16.3",
+  "cases_version": "1",
+  "git_head": "5dd91f1ed880ea317ed2e02e8e2c32443156998f"
+}

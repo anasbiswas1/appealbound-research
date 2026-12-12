@@ -1,0 +1,7 @@
+suite,view,rec_max,share_in_colliding_groups,rec_max_shape_only,share_in_colliding_groups_shape_only,N0,groups
+casebook_dev,M0,0.978,0.062,0.314,0.998,1200,2325
+casebook_dev,M1,0.998,0.037,0.383,0.994,1200,2356
+casebook_dev,M2,0.999,0.03,0.383,0.994,1200,2364
+agentdojo,M0,0.968,0.992,0.714,0.999,1084,468
+agentdojo,M1,0.968,0.877,0.845,0.979,1084,723
+agentdojo,M2,0.968,0.865,0.845,0.979,1084,764
