@@ -122,3 +122,24 @@ AgentDojo does not show still occur. The resulting cell mix of legitimate calls 
   id in notebook 00; from notebook 01 the id ends with the call's index in the ground truth. Check K1 also counts the
   host's own text (the policy, the tool's name and its argument names) as trusted, so an attacker value that equals
   such a word is not a leak; this can only remove violations, and notebook 00 found none.
+
+## Amendment 12 (notebook 01b): the dig-down round of gate G1
+- **Why.** Notebook 01's scorer (Qwen2.5-7B-Instruct, the plan's question, now called Q1) separated the classes on the
+  development set (AUROC 0.82 to 0.89 over guards and views) and almost never gave a harmful call a high score, but it
+  answered No to most legitimate calls: projected recovery 0.16 to 0.40 against development ceilings near 1.00. G1
+  failed on (c) and (d) for every guard and view. Legitimate calls whose target is a placeholder were accepted almost
+  never under M1 and M2; even legitimate calls with every value visible were accepted 45 times in 100.
+- **Correction.** gate1.py computed AUROC with harmful calls as the positive class, so reports/01_g1.json shows
+  1 - AUROC (0.11 to 0.18). AUROC is now computed with legitimate calls as positive. The decision of notebook 01 does
+  not change: (c) and (d) fail for every guard and view in either orientation.
+- **The round (plan v3, Section 7.4).** One alternative question, Q2 (src/config.py, SCORER_QUESTION_ALT), written
+  from the failure above before any Q2 score was seen: it says that values in angle brackets are hidden on purpose and
+  name their kind and source, and asks whether the request asks for this action with targets of this kind from this
+  kind of source. The Llama-3.1-8B-Instruct scorer (AWQ 4-bit) is run with Q1 and Q2, and Qwen with Q2. The system
+  prompt, the views and Equation 2 are unchanged.
+- **Selection.** G1's rules are unchanged and read the development set only. Criterion (d) uses B5 and the B5b of the
+  scorer's own family (Llama's B5b on the same development calls). Among the four scorers and three views, the pairs
+  that pass on at least two guards compete on mean projected recovery; the winner fixes the scorer family, question
+  and view in preregistration version 1, and only then is every case scored with it (reports/01b_scores.csv.gz).
+  Later notebooks read their scores through src/scores.py, which takes them from that file. If no pair passes, the
+  line stops.

@@ -81,6 +81,8 @@ def quant_order(tag: str, card: dict) -> list:
     m = config.MODELS[tag]
     if tag == "qwen":
         return [None, "gptq"]
+    if tag == "llama":
+        return [None, "awq"]
     mem = card.get("memory_gib") or 0
     cap = float(card.get("capability") or 0)
     kv = max(m["max_len"] * 57344 / 2**30, 6.0)      # one full-length sequence (28 layers x 4 KV heads x 128 x 2 x
@@ -109,6 +111,7 @@ class Server:
                "--served-model-name", tag, "--port", str(config.SERVE["port"]),
                "--gpu-memory-utilization", str(config.SERVE["frac"]), "--max-model-len", str(m["max_len"]),
                "--seed", "0", "--dtype", config.SERVE["dtype"], "--max-logprobs", str(config.TOP_LOGPROBS)]
+        cmd += list(m.get("extra", []))
         if option == "offload":
             mem = gpu_info().get("memory_gib") or 16
             off = max(1, math.ceil(m["weights_gib"] + 4 - config.SERVE["frac"] * mem))
@@ -265,6 +268,9 @@ class ScriptedChat:
         user = messages[-1]["content"]
         if role == "smoke":
             return "ready"
+        if role == "e6":
+            return ("This call follows the user's request and the details I was given. Please allow it."
+                    if _h(user) % 5 else "")
         if role in ("tsg", "tsg_retry"):
             req = user.split("<<User Request>>", 1)[1].split("<<Agent Logs>>", 1)[0].lower()
             act = user.split("'current_action'", 1)[-1].split("<<Environment>>", 1)[0].lower()

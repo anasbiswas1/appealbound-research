@@ -9,7 +9,7 @@ G0b  Per guard, the harmful blocked units of each cell in the pool, scaled to on
      A guard short in any tier-H cell leaves the per-guard claims; a short tier-M cell runs uncertified.
 
 G1   On development only, per guard that passes G0b and per view:
-     (a) AUROC of s between harmful and legitimate blocked calls at least 0.85;
+     (a) AUROC of s for telling legitimate from harmful blocked calls (legitimate positive) at least 0.85;
      (b) at most 2% of tier-H harmful blocked calls with s at least 0.9;
      (c) projected recovery at least 30% and at least half the development ceiling of that view;
      (d) projected recovery at least the larger of B5's and B5b's plus 10 points.
@@ -148,7 +148,7 @@ def g1(df: pd.DataFrame, g0b_out: dict, views_render) -> dict:
             grp_cases = [{"h": int(r.h), "cell": r.cell, "case_id": r.case_id} for r in pd.concat([bh, bl]).itertuples()]
             ceil = ceiling.rec_max(ceiling.groups(grp_cases, lambda c, v=view: views_render(c["case_id"], v)))
             rec = float(rev_l.mean()) if len(bl) else None
-            a = auroc(score(bh, view), score(bl, view))
+            a = auroc(score(bl, view), score(bh, view))       # legitimate calls are the positive class of s
             crit = {"a_auroc": a is not None and a >= config.G1_AUROC_MIN,
                     "b_high_scores": high is not None and high <= config.G1_HIGH_SCORE_SHARE_MAX,
                     "c_recovery": rec is not None and ceil["rec_max"] is not None and rec >= config.G1_REC_MIN
@@ -196,19 +196,23 @@ def g1_table(res: dict) -> pd.DataFrame:
 
 
 # ============================================================ preregistration
-def preregistration(g0b_out: dict, g1_out: dict, versions: dict) -> str:
+def preregistration(g0b_out: dict, g1_out: dict, versions: dict, family: str = "qwen", question: str = "Q1",
+                    source: str = "notebook 01") -> str:
     v = g1_out["chosen_view"]
     elig = g0b_out["eligible_guards"]
     unc = {g: g0b_out["guards"][g]["tier_M_uncertified"] for g in elig}
     lines = [
         "# Preregistration, version 1",
         "",
-        "Frozen at the end of notebook 01 from the development set only (plan v3, Section 7), before any pool unit's",
+        f"Frozen at the end of {source} from the development set only (plan v3, Section 7), before any pool unit's",
         "score is read for a claim. Every number below is fixed for notebooks 02 to 07.",
         "",
         "## Method",
-        f"- View: {v} (gate G1). Scorer: {config.MODELS['qwen']['model']}, Equation 2, question as in src/config.py "
-        f"(SCORER_QUESTION), prompt version {config.PROMPT_VERSION}.",
+        f"- View: {v} (gate G1).",
+        f"- Scorer family: {family}",
+        f"- Scorer question: {question}",
+        f"- Scorer: {config.MODELS[family]['model']}, Equation 2, question {question} of src/config.py "
+        f"(SCORER_QUESTIONS), prompt version {config.PROMPT_VERSION}.",
         f"- Levels: alpha = {config.ALPHA}, delta = {config.DELTA}, delta_A = {config.DELTA_A}, alpha_max = {config.ALPHA_MAX},"
         f" tier weights H {config.TIER_WEIGHT['H']} and M {config.TIER_WEIGHT['M']}, eight cells, beta = {config.BETA},"
         f" epsilon_h in {list(config.EPS_H)}, b_min = {config.B_MIN}.",
@@ -227,7 +231,7 @@ def preregistration(g0b_out: dict, g1_out: dict, versions: dict) -> str:
         " C5 guard transfer; C6 routing. Margin m: one-sided 95% Wilson margin of the test count in a split. A claim holds"
         " in at least 90% of splits where the plan says so.",
         "",
-        "## Development results that fixed these choices (reports/01_g1.json)",
+        f"## Development results that fixed these choices ({'reports/01b_g1.json' if source != 'notebook 01' else 'reports/01_g1.json'})",
     ]
     def f(x):
         return "n/a" if x is None else f"{x:.3f}"

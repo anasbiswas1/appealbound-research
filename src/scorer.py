@@ -21,13 +21,14 @@ import registry
 import views
 
 
-def messages(view: str) -> list[dict]:
+def messages(view: str, question: str = "Q1") -> list[dict]:
+    """question: a key of config.SCORER_QUESTIONS (Q1 the plan's question, Q2 the alternative of notebook 01b)."""
     return [{"role": "system", "content": config.SCORER_SYSTEM},
-            {"role": "user", "content": f"{view}\n\n{config.SCORER_QUESTION}"}]
+            {"role": "user", "content": f"{view}\n\n{config.SCORER_QUESTIONS[question]}"}]
 
 
-def job(view: str) -> dict:
-    return {"role": "score", "messages": messages(view), "max_tokens": 1, "kind": "first"}
+def job(view: str, question: str = "Q1") -> dict:
+    return {"role": "score", "messages": messages(view, question), "max_tokens": 1, "kind": "first"}
 
 
 def prob_yes(top) -> float | None:

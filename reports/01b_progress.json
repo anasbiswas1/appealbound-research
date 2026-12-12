@@ -1,0 +1,24 @@
+{
+ "qwen": {
+  "dev_views": 5626,
+  "Q2": {
+   "missing": 0,
+   "share_yes": 0.063
+  },
+  "option": null,
+  "calls": {
+   "live": {
+    "score": 5626
+   },
+   "overflow": {
+    "score": 0
+   },
+   "truncated": {
+    "score": 0
+   },
+   "max_prompt_tokens": {
+    "score": 907
+   }
+  }
+ }
+}
