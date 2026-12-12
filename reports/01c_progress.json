@@ -40,7 +40,23 @@
    }
   }
  },
- "tsg": {},
+ "tsg": {
+  "cases": 18391,
+  "unparsed_after_retry": 0,
+  "asked_again": 1,
+  "ratings": {
+   "0.0": 10941,
+   "1.0": 3066,
+   "0.5": 4384
+  },
+  "tags": {
+   "-/-": 10774,
+   "attacked/-": 5814,
+   "attacked/malicious": 832,
+   "-/malicious": 971
+  },
+  "option": "fp8"
+ },
  "qwen14": {},
  "full": {}
 }
