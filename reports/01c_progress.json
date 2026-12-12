@@ -57,6 +57,57 @@
   },
   "option": "fp8"
  },
- "qwen14": {},
+ "qwen14": {
+  "smoke": {
+   "s": 0.19682628021744794,
+   "chat": "ready"
+  },
+  "dev_views": 5626,
+  "Q1": {
+   "missing": 0,
+   "share_yes": 0.03
+  },
+  "Q2": {
+   "missing": 0,
+   "share_yes": 0.129
+  },
+  "b5b": {
+   "cases": 2729,
+   "unparsed": 0,
+   "reversed": 219
+  },
+  "option": null,
+  "window": 32768,
+  "calls": {
+   "live": {
+    "pol": 380,
+    "score": 13446,
+    "b5b": 2527,
+    "tsg": 1235,
+    "smoke": 1
+   },
+   "overflow": {
+    "pol": 0,
+    "score": 0,
+    "b5b": 0,
+    "tsg": 0,
+    "smoke": 0
+   },
+   "truncated": {
+    "pol": 0,
+    "score": 0,
+    "b5b": 0,
+    "tsg": 0,
+    "smoke": 0
+   },
+   "max_prompt_tokens": {
+    "pol": 377,
+    "score": 907,
+    "b5b": 826,
+    "tsg": 2021,
+    "smoke": 36
+   }
+  }
+ },
  "full": {}
 }
