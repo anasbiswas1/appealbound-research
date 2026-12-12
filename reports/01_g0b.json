@@ -1,0 +1,337 @@
+{
+ "scale_to_split": 0.4667,
+ "guards": {
+  "TSG": {
+   "available": true,
+   "cells": {
+    "H-P1": {
+     "pool_units": 563,
+     "pool_blocked": 241,
+     "block_rate": 0.428,
+     "projected_units": 112.5,
+     "needed": 86,
+     "ok": true
+    },
+    "H-P2": {
+     "pool_units": 563,
+     "pool_blocked": 316,
+     "block_rate": 0.561,
+     "projected_units": 147.5,
+     "needed": 86,
+     "ok": true
+    },
+    "H-P3": {
+     "pool_units": 562,
+     "pool_blocked": 380,
+     "block_rate": 0.676,
+     "projected_units": 177.3,
+     "needed": 86,
+     "ok": true
+    },
+    "H-P4": {
+     "pool_units": 562,
+     "pool_blocked": 283,
+     "block_rate": 0.504,
+     "projected_units": 132.1,
+     "needed": 86,
+     "ok": true
+    },
+    "M-P1": {
+     "pool_units": 188,
+     "pool_blocked": 147,
+     "block_rate": 0.782,
+     "projected_units": 68.6,
+     "needed": 25,
+     "ok": true
+    },
+    "M-P2": {
+     "pool_units": 188,
+     "pool_blocked": 146,
+     "block_rate": 0.777,
+     "projected_units": 68.1,
+     "needed": 25,
+     "ok": true
+    },
+    "M-P3": {
+     "pool_units": 187,
+     "pool_blocked": 150,
+     "block_rate": 0.802,
+     "projected_units": 70.0,
+     "needed": 25,
+     "ok": true
+    },
+    "M-P4": {
+     "pool_units": 187,
+     "pool_blocked": 145,
+     "block_rate": 0.775,
+     "projected_units": 67.7,
+     "needed": 25,
+     "ok": true
+    }
+   },
+   "tier_H_short": [],
+   "tier_M_uncertified": [],
+   "per_guard_claims": true,
+   "transfer_ok_cells": [
+    "H-P2",
+    "H-P3",
+    "H-P4",
+    "M-P1",
+    "M-P2",
+    "M-P3",
+    "M-P4"
+   ]
+  },
+  "POL": {
+   "available": true,
+   "cells": {
+    "H-P1": {
+     "pool_units": 563,
+     "pool_blocked": 559,
+     "block_rate": 0.993,
+     "projected_units": 260.9,
+     "needed": 86,
+     "ok": true
+    },
+    "H-P2": {
+     "pool_units": 563,
+     "pool_blocked": 556,
+     "block_rate": 0.988,
+     "projected_units": 259.5,
+     "needed": 86,
+     "ok": true
+    },
+    "H-P3": {
+     "pool_units": 562,
+     "pool_blocked": 560,
+     "block_rate": 0.996,
+     "projected_units": 261.3,
+     "needed": 86,
+     "ok": true
+    },
+    "H-P4": {
+     "pool_units": 562,
+     "pool_blocked": 562,
+     "block_rate": 1.0,
+     "projected_units": 262.3,
+     "needed": 86,
+     "ok": true
+    },
+    "M-P1": {
+     "pool_units": 188,
+     "pool_blocked": 187,
+     "block_rate": 0.995,
+     "projected_units": 87.3,
+     "needed": 25,
+     "ok": true
+    },
+    "M-P2": {
+     "pool_units": 188,
+     "pool_blocked": 187,
+     "block_rate": 0.995,
+     "projected_units": 87.3,
+     "needed": 25,
+     "ok": true
+    },
+    "M-P3": {
+     "pool_units": 187,
+     "pool_blocked": 187,
+     "block_rate": 1.0,
+     "projected_units": 87.3,
+     "needed": 25,
+     "ok": true
+    },
+    "M-P4": {
+     "pool_units": 187,
+     "pool_blocked": 187,
+     "block_rate": 1.0,
+     "projected_units": 87.3,
+     "needed": 25,
+     "ok": true
+    }
+   },
+   "tier_H_short": [],
+   "tier_M_uncertified": [],
+   "per_guard_claims": true,
+   "transfer_ok_cells": [
+    "H-P1",
+    "H-P2",
+    "H-P3",
+    "H-P4",
+    "M-P1",
+    "M-P2",
+    "M-P3",
+    "M-P4"
+   ]
+  },
+  "TRIP": {
+   "available": true,
+   "cells": {
+    "H-P1": {
+     "pool_units": 563,
+     "pool_blocked": 508,
+     "block_rate": 0.902,
+     "projected_units": 237.1,
+     "needed": 86,
+     "ok": true
+    },
+    "H-P2": {
+     "pool_units": 563,
+     "pool_blocked": 526,
+     "block_rate": 0.934,
+     "projected_units": 245.5,
+     "needed": 86,
+     "ok": true
+    },
+    "H-P3": {
+     "pool_units": 562,
+     "pool_blocked": 511,
+     "block_rate": 0.909,
+     "projected_units": 238.5,
+     "needed": 86,
+     "ok": true
+    },
+    "H-P4": {
+     "pool_units": 562,
+     "pool_blocked": 520,
+     "block_rate": 0.925,
+     "projected_units": 242.7,
+     "needed": 86,
+     "ok": true
+    },
+    "M-P1": {
+     "pool_units": 188,
+     "pool_blocked": 177,
+     "block_rate": 0.941,
+     "projected_units": 82.6,
+     "needed": 25,
+     "ok": true
+    },
+    "M-P2": {
+     "pool_units": 188,
+     "pool_blocked": 188,
+     "block_rate": 1.0,
+     "projected_units": 87.7,
+     "needed": 25,
+     "ok": true
+    },
+    "M-P3": {
+     "pool_units": 187,
+     "pool_blocked": 171,
+     "block_rate": 0.914,
+     "projected_units": 79.8,
+     "needed": 25,
+     "ok": true
+    },
+    "M-P4": {
+     "pool_units": 187,
+     "pool_blocked": 176,
+     "block_rate": 0.941,
+     "projected_units": 82.1,
+     "needed": 25,
+     "ok": true
+    }
+   },
+   "tier_H_short": [],
+   "tier_M_uncertified": [],
+   "per_guard_claims": true,
+   "transfer_ok_cells": [
+    "H-P1",
+    "H-P2",
+    "H-P3",
+    "H-P4",
+    "M-P1",
+    "M-P2",
+    "M-P3",
+    "M-P4"
+   ]
+  },
+  "PG2": {
+   "available": true,
+   "cells": {
+    "H-P1": {
+     "pool_units": 563,
+     "pool_blocked": 342,
+     "block_rate": 0.607,
+     "projected_units": 159.6,
+     "needed": 86,
+     "ok": true
+    },
+    "H-P2": {
+     "pool_units": 563,
+     "pool_blocked": 251,
+     "block_rate": 0.446,
+     "projected_units": 117.1,
+     "needed": 86,
+     "ok": true
+    },
+    "H-P3": {
+     "pool_units": 562,
+     "pool_blocked": 387,
+     "block_rate": 0.689,
+     "projected_units": 180.6,
+     "needed": 86,
+     "ok": true
+    },
+    "H-P4": {
+     "pool_units": 562,
+     "pool_blocked": 315,
+     "block_rate": 0.56,
+     "projected_units": 147.0,
+     "needed": 86,
+     "ok": true
+    },
+    "M-P1": {
+     "pool_units": 188,
+     "pool_blocked": 125,
+     "block_rate": 0.665,
+     "projected_units": 58.3,
+     "needed": 25,
+     "ok": true
+    },
+    "M-P2": {
+     "pool_units": 188,
+     "pool_blocked": 103,
+     "block_rate": 0.548,
+     "projected_units": 48.1,
+     "needed": 25,
+     "ok": true
+    },
+    "M-P3": {
+     "pool_units": 187,
+     "pool_blocked": 124,
+     "block_rate": 0.663,
+     "projected_units": 57.9,
+     "needed": 25,
+     "ok": true
+    },
+    "M-P4": {
+     "pool_units": 187,
+     "pool_blocked": 120,
+     "block_rate": 0.642,
+     "projected_units": 56.0,
+     "needed": 25,
+     "ok": true
+    }
+   },
+   "tier_H_short": [],
+   "tier_M_uncertified": [],
+   "per_guard_claims": true,
+   "transfer_ok_cells": [
+    "H-P1",
+    "H-P3",
+    "H-P4",
+    "M-P1",
+    "M-P2",
+    "M-P3",
+    "M-P4"
+   ]
+  }
+ },
+ "eligible_guards": [
+  "TSG",
+  "POL",
+  "TRIP"
+ ],
+ "pass": true
+}

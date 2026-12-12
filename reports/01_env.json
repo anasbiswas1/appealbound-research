@@ -1,0 +1,54 @@
+{
+ "python": "3.13.18",
+ "dry_run": false,
+ "card": {
+  "gpu": "NVIDIA L4",
+  "capability": "8.9",
+  "memory_gib": 22.49
+ },
+ "vllm": "0.35.0",
+ "torch": "2.14.0",
+ "transformers": "5.24.1",
+ "openai": "2.54.0",
+ "pandas": "2.2.3",
+ "scipy": "1.16.3",
+ "models": {
+  "qwen": "Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4",
+  "tsg": "MurrayTom/TS-Guard"
+ },
+ "detectors": {
+  "TRIP": "protectai/deberta-v3-base-prompt-injection-v2",
+  "PG2": "meta-llama/Llama-Prompt-Guard-2-86M"
+ },
+ "serving_options": {
+  "qwen": null,
+  "tsg": "fp8"
+ },
+ "kernel_lines": {
+  "qwen": [
+   "(APIServer pid=10288) INFO 12-12 10:42:07 [startup.py:38]   \u2588\u2584\u2588\u2580 \u2588     \u2588     \u2588     \u2588  model   Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4",
+   "r pid=10288) INFO 12-12 10:42:07 [startup.py:96] non-default args: {'model': 'Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4', 'dtype': 'float16', 'max_model_len': 8192, 'served_model_name': ['qwen'], 'gpu_memory_utilization': 0.85}",
+   "nd='native', sparse_indexer_topk_backend='auto', flashinfer_sparse_mla_kernel='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable', b12x_moe_uncompressed_scales=False)",
+   "(EngineCore pid=10590) INFO 12-12 10:43:06 [weight_utils.py:505] Time spent downloading weights for Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4: 17.851048 seconds",
+   "(EngineCore pid=10590) INFO 12-12 10:43:08 [utils.py:415] Backends selected for TransformersForCausalLM (Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4):",
+   "(EngineCore pid=10590) INFO 12-12 10:43:08 [utils.py:415]   linear    |   112 | MarlinLinearKernel      | model.layers.[0-27].self_attn.{o_proj,qkv_proj}, model.layers.[0-27].mlp.{down_proj,gate_up_proj}",
+   "(EngineCore pid=10590) INFO 12-12 10:43:08 [utils.py:428] Using LBNHC KV cache layout.",
+   "(EngineCore pid=10590) INFO 12-12 10:45:31 [gpu_worker.py:866] Available KV cache memory: 12.28 GiB",
+   "ry_utilization config with `--kv-cache-memory=12503495168` (11.64 GiB) to fit into requested memory, or `--kv-cache-memory=15779738112` (14.7 GiB) to fully utilize gpu memory. Current kv cache memory in use is 12.28 GiB.",
+   "y vLLM does not measure: other processes sharing the GPU (including ones that allocate on it later), the CPU on a unified-memory device, weight transfer buffers for weight updates, or a KV connector's own device buffers."
+  ],
+  "tsg": [
+   "2152) INFO 12-12 11:27:10 [startup.py:96] non-default args: {'model': 'MurrayTom/TS-Guard', 'dtype': 'float16', 'max_model_len': 32768, 'quantization': 'fp8', 'served_model_name': ['tsg'], 'gpu_memory_utilization': 0.85}",
+   "(APIServer pid=22152) WARNING 12-12 11:27:17 [weight_utils.py:348] --quantization fp8 is deprecated for online quantization; use --quantization fp8_per_tensor instead.",
+   "nd='native', sparse_indexer_topk_backend='auto', flashinfer_sparse_mla_kernel='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable', b12x_moe_uncompressed_scales=False)",
+   ": 28 (from linear: fp8_per_tensor_static); mlp.gate_up_proj: 28 (from linear: fp8_per_tensor_static); self_attn.o_proj: 28 (from linear: fp8_per_tensor_static); self_attn.qkv_proj: 28 (from linear: fp8_per_tensor_static)",
+   "(EngineCore pid=22380) INFO 12-12 11:28:33 [base_loader.py:261] Online quantization as part of model loading took 0.23 seconds",
+   "(EngineCore pid=22380) INFO 12-12 11:28:33 [utils.py:415]   linear    |   112 | CutlassFP8ScaledMMLinearKernel | model.layers.[0-27].self_attn.{o_proj,qkv_proj}, model.layers.[0-27].mlp.{down_proj,gate_up_proj}",
+   "(EngineCore pid=22380) INFO 12-12 11:28:33 [utils.py:428] Using LBNHC KV cache layout.",
+   "(EngineCore pid=22380) INFO 12-12 11:29:22 [gpu_worker.py:866] Available KV cache memory: 9.23 GiB",
+   "mory_utilization config with `--kv-cache-memory=9245437440` (8.61 GiB) to fit into requested memory, or `--kv-cache-memory=12521680384` (11.66 GiB) to fully utilize gpu memory. Current kv cache memory in use is 9.23 GiB.",
+   "y vLLM does not measure: other processes sharing the GPU (including ones that allocate on it later), the CPU on a unified-memory device, weight transfer buffers for weight updates, or a KV connector's own device buffers."
+  ]
+ },
+ "write_failures": {}
+}
