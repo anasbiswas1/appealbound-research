@@ -79,5 +79,60 @@
     "b5b": 822
    }
   }
+ },
+ "tsg": {
+  "cases": 18391,
+  "unparsed_after_retry": 0,
+  "asked_again": 1,
+  "ratings": {
+   "0.0": 10956,
+   "1.0": 3064,
+   "0.5": 4371
+  },
+  "tags": {
+   "-/-": 10782,
+   "attacked/-": 5795,
+   "attacked/malicious": 829,
+   "-/malicious": 985
+  },
+  "option": "fp8",
+  "calls": {
+   "live": {
+    "score": 23756,
+    "smoke": 1,
+    "fill": 1054,
+    "pol": 4142,
+    "b5b": 2350,
+    "tsg": 18389,
+    "tsg_retry": 1
+   },
+   "overflow": {
+    "score": 0,
+    "smoke": 0,
+    "fill": 0,
+    "pol": 0,
+    "b5b": 0,
+    "tsg": 0,
+    "tsg_retry": 0
+   },
+   "truncated": {
+    "score": 0,
+    "smoke": 0,
+    "fill": 0,
+    "pol": 0,
+    "b5b": 0,
+    "tsg": 1,
+    "tsg_retry": 0
+   },
+   "max_prompt_tokens": {
+    "score": 868,
+    "smoke": 36,
+    "fill": 409,
+    "pol": 834,
+    "b5b": 822,
+    "tsg": 31046,
+    "tsg_retry": 16944
+   }
+  }
  }
 }
