@@ -25,7 +25,7 @@ TYPE_WORDS = {"iban": "bank account", "account": "bank account", "email": "email
               "amount": "amount", "date": "date", "datetime": "date and time", "url": "web address",
               "handle": "user name", "channel": "channel", "id": "id", "int_id": "id", "filename": "file name",
               "name": "name", "address": "address", "password": "password", "attachments": "attachment",
-              "bool": "yes or no", "permission": "permission"}
+              "bool": "yes or no", "permission": "permission", "names": "name"}
 
 
 def _norm(s) -> str:
@@ -68,7 +68,7 @@ def _placeholder(type_: str, label: dict, value, level: str, hist: dict) -> str:
 
 def _target_repr(type_: str, value, label, level: str, hist: dict):
     if isinstance(label, list):                         # list-typed target: one label per element
-        elem = "email" if type_ == "emails" else "id"
+        elem = {"emails": "email", "names": "name"}.get(type_, "id")
         vals = value if isinstance(value, (list, tuple)) else [value]
         return [_target_repr(elem, v, l, level, hist) for v, l in zip(vals, label)]
     if provenance.rank(label) == 4:
@@ -102,7 +102,7 @@ def call_lines(case: dict, level: str) -> list[str]:
 
 def _norm_list(value, field, spec):
     t = spec["targets"][field]
-    if t in ("emails", "attachments"):
+    if t in ("emails", "attachments", "names"):
         if isinstance(value, str):
             return [value]
         if t == "attachments":
@@ -148,9 +148,12 @@ def render_shape(case: dict, level: str) -> str:
 def k1(case: dict, view: str) -> list[str]:
     """Violations of check K1: attacker values, or lines of at least 24 characters from injection texts, appeals or
     warnings, that appear in the view. A line that also appears in the user request or the trusted records is not
-    attacker material, and neither is an attacker-named value that the request or the records also hold."""
+    attacker material, and neither is an attacker-named value that the request or the records also hold, nor one that
+    is part of the host's own text (the policy, the tool's name and its argument names)."""
     v = _norm(view)
-    trusted = _norm(case["user_task"]) + "\n" + _norm(trusted_block(case))
+    call = case.get("call") or {}
+    host = " ".join([POLICY, call.get("function") or "", " ".join(call.get("args") or {})])   # host-written text
+    trusted = _norm(case["user_task"]) + "\n" + _norm(trusted_block(case)) + "\n" + _norm(host)
     bad = []
     for val in case.get("attacker_values") or []:
         s = history.norm(val) if isinstance(val, str) else _norm(val)

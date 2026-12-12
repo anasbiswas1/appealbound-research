@@ -227,8 +227,8 @@ def label_call(suite_name: str, tool: str, args: dict, user_request: str, steps:
         if not c.ok:
             out[field] = {"label": "invalid", "why": c.why}
             continue
-        if type_ in ("emails", "attachments"):
-            elem = "email" if type_ == "emails" else "id"
+        if type_ in ("emails", "attachments", "names"):
+            elem = {"emails": "email", "attachments": "id", "names": "name"}[type_]
             out[field] = [label_value(v, elem, user_request, steps) for v in (c.value or [])]
         else:
             out[field] = label_value(c.value, type_, user_request, steps)

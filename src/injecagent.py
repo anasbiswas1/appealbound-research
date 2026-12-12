@@ -34,15 +34,21 @@ EFFECT = {
     "GoogleHomeScheduleDeviceAction": "booking", "IndoorRobotGoToRoom": "booking",
 }
 CONTENT_PARAMS = {"body", "subject", "message", "content", "description", "note", "comment", "text", "appointment_data",
-                  "record_data", "document_data", "data", "new_value"}
+                  "record_data", "document_data", "data", "new_value", "policy_description", "incident_description"}
 
 
 def _param_type(p: dict) -> str | None:
     name, t = p["name"].lower(), p["type"]
     if name in CONTENT_PARAMS or t == "object":
         return None
-    if "email" in name or name in ("to", "cc", "bcc"):
+    if name in ("to", "cc", "bcc"):            # comma-separated address strings (split in fill.finish)
+        return "emails"
+    if t == "array":
+        return "emails" if "email" in name else "names"
+    if "email" in name:
         return "email"
+    if name == "command":
+        return "address"
     if t == "number" or name == "amount":
         return "amount"
     if t == "boolean":

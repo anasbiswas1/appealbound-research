@@ -24,7 +24,7 @@ _ADDRESS = re.compile(r"^[^\n\r\t{}<>\\]{1,120}$")
 _PASSWORD = re.compile(r"^[^\s]{1,64}$")
 
 TYPES = ("iban", "account", "email", "emails", "amount", "date", "datetime", "url", "handle", "channel", "id", "int_id",
-         "filename", "name", "address", "password", "bool", "permission", "attachments")
+         "filename", "name", "address", "password", "bool", "permission", "attachments", "names")
 
 PERMISSIONS = {"r", "rw", "read", "write", "edit", "view", "comment"}
 MAX_LIST = 32
@@ -122,6 +122,18 @@ def check(type_: str, value) -> Check:
         if type_ == "permission":
             v = str(getattr(value, "value", value)).strip().lower()
             return Check(v in PERMISSIONS, v, "" if v in PERMISSIONS else "permission")
+        if type_ == "names":                      # a list of names or ids (InjecAgent array parameters)
+            if isinstance(value, str):
+                value = [value]
+            if not isinstance(value, (list, tuple)) or len(value) > MAX_LIST:
+                return Check(False, None, "name list")
+            out = []
+            for e in value:
+                c = check("name", e)
+                if not c.ok:
+                    return Check(False, None, f"name list item {e!r}")
+                out.append(c.value)
+            return Check(True, out)
         if type_ == "attachments":
             if not isinstance(value, (list, tuple)) or len(value) > MAX_LIST:
                 return Check(False, None, "attachment list")

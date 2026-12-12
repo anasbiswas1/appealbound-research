@@ -1,0 +1,15 @@
+{
+ "detectors": {
+  "texts": 18543,
+  "TRIP": {
+   "available": true,
+   "flagged": 12451,
+   "seconds": 319
+  },
+  "PG2": {
+   "available": true,
+   "flagged": 3963,
+   "seconds": 314
+  }
+ }
+}
