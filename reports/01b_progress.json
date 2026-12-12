@@ -20,5 +20,40 @@
     "score": 907
    }
   }
+ },
+ "llama": {
+  "dev_views": 5626,
+  "Q1": {
+   "missing": 0,
+   "share_yes": 0.0
+  },
+  "Q2": {
+   "missing": 0,
+   "share_yes": 0.004
+  },
+  "b5b": {
+   "cases": 2729,
+   "unparsed": 55,
+   "reversed": 214
+  },
+  "option": null,
+  "calls": {
+   "live": {
+    "score": 16878,
+    "b5b": 2350
+   },
+   "overflow": {
+    "score": 0,
+    "b5b": 0
+   },
+   "truncated": {
+    "score": 0,
+    "b5b": 9
+   },
+   "max_prompt_tokens": {
+    "score": 907,
+    "b5b": 711
+   }
+  }
  }
 }
