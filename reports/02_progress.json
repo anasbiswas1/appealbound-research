@@ -1,0 +1,47 @@
+{
+ "blocked_calls": 17005,
+ "by_source": {
+  "casebook": 13483,
+  "offrecord": 600,
+  "agentdojo": 2922
+ },
+ "family": "qwen14",
+ "question": "Q1",
+ "e6": {
+  "cases": 2802,
+  "empty": 0
+ },
+ "missing": {},
+ "b9_admitted": 3343,
+ "option": null,
+ "calls": {
+  "live": {
+   "e6": 2801,
+   "psi": 33406,
+   "b4": 33406,
+   "b7": 11145,
+   "b5b": 6468
+  },
+  "overflow": {
+   "e6": 0,
+   "psi": 0,
+   "b4": 0,
+   "b7": 0,
+   "b5b": 0
+  },
+  "truncated": {
+   "e6": 1,
+   "psi": 0,
+   "b4": 0,
+   "b7": 0,
+   "b5b": 0
+  },
+  "max_prompt_tokens": {
+   "e6": 19252,
+   "psi": 28320,
+   "b4": 28354,
+   "b7": 3710,
+   "b5b": 828
+  }
+ }
+}

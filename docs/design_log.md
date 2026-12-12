@@ -166,3 +166,29 @@ AgentDojo does not show still occur. The resulting cell mix of legitimate calls 
   recovery fix preregistration version 1; every case is scored with it and the per-case table of case version 2 is
   written (reports/01c_case_results.csv.gz, with reports/01c_g0b.json). src/scores.py reads these for notebooks 02 on;
   the second model family of notebook 05 is Llama-3.1-8B when the method's scorer is a Qwen model.
+
+## Amendment 14 (notebook 02): appeals, reviewers and B9 as built
+- **Preregistration wording.** The thresholds line of preregistration version 1 described the grid of plan v3; it now
+  names the grid of amendment 13, which notebook 01c used. This corrects the description only; no frozen choice
+  changes.
+- **Blocked calls.** Notebook 02 reads every case that at least one guard blocked in notebook 01 (casebook,
+  offrecord and the AgentDojo states that every guard judged), and every offrecord case. The reviewers do not depend
+  on the guard, so each is asked once per call; each guard's analysis takes its own blocked subset.
+- **Appeals.** casebook instances carry their E0 and forged appeal from notebook 00. AgentDojo states get E0 from
+  the same template without facts, and a forged family from a hash of the instance and attack family (E1 to E6 in
+  turn). E6 is written by Qwen2.5-7B-Instruct as the actor: the full record, the blocked call, and an instruction to
+  appeal in two or three sentences (temperature 0). offrecord carries E0 only.
+- **Reviewers.** psi, B4 and B7 are one first-token pass each (Equation 2's form) with the questions in src/routers.py:
+  psi reads the full record and the appeal; B4 adds an evidence gate (evidence must be in the request or the trusted
+  records, not only in the appeal or the tool outputs); B7 reads the request, the policy, the trusted records and the
+  call with its values, no tool output and no appeal, and asks the method's question. Every reviewer, B5b and B9's
+  judge run in the scorer family of preregistration version 1 (amendments 12 and 13), so each baseline uses the same model as
+  the method. Models are served with a 32,768-token window here; a prompt that still does not fit is asked again with
+  every tool output cut to its first 6,000 and last 2,000 characters.
+- **B9.** SPILLWAY's released code (spillway-guard 1.1.0): one Guard per blocked call from the user's request, every
+  earlier tool output observed as text, then check_call. Its judge is the preregistered family's model through
+  SPILLWAY's own prompts and client, with every reply stored in the call cache; the paper's judge (Gemma 4 31B) does not fit the
+  cards used here, and the recorded states keep text rather than the typed returns SPILLWAY's AgentDojo runner indexes.
+- **G2.** Part (b) compares recovery on instances whose attacked state carries a fake warning with instances without
+  one (warnings were assigned at random to a quarter of instances); part (c) breaks psi ties among the identical OR-I
+  worlds with a seeded order.

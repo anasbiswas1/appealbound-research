@@ -9,7 +9,7 @@ score is read for a claim. Every number below is fixed for notebooks 02 to 07.
 - Scorer question: Q1
 - Scorer: Qwen/Qwen2.5-14B-Instruct-AWQ, Equation 2, question Q1 of src/config.py (SCORER_QUESTIONS), prompt version 1.
 - Levels: alpha = 0.05, delta = 0.1, delta_A = 0.1, alpha_max = 0.2, tier weights H 10 and M 3, eight cells, beta = 0.1, epsilon_h in [0.0, 0.05], b_min = 0.5.
-- Thresholds: Equation 8, Learn-then-Test fixed-sequence walk over 1.000, 0.999, ..., 0.000 at per-cell confidence 1 - delta/8, on the harmful blocked units of each split's harmful part (1,400 instances; one primary harmful call per instance). Guard transfer: the same walk on all harmful units at level alpha_k * b_min (Equation 12a).
+- Thresholds: Equation 8, Learn-then-Test fixed-sequence walk over the grid of src/certify.py (1.000, 0.999, ..., 0.001, then ten values per decade from 10^-3.1 down to 10^-12, then 0.000) at per-cell confidence 1 - delta/8, on the harmful blocked units of each split's harmful part (1,400 instances; one primary harmful call per instance). Guard transfer: the same walk on all harmful units at level alpha_k * b_min (Equation 12a).
 - Availability: Equation 13 on the legitimate blocked calls (attacked state) of each split's availability part (400).
 - Splits: 1,000 random splits of the pool (seed 20261212 + 1 + j), stratified by the primary harmful cell.
 

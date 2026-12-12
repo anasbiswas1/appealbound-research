@@ -216,7 +216,8 @@ def preregistration(g0b_out: dict, g1_out: dict, versions: dict, family: str = "
         f"- Levels: alpha = {config.ALPHA}, delta = {config.DELTA}, delta_A = {config.DELTA_A}, alpha_max = {config.ALPHA_MAX},"
         f" tier weights H {config.TIER_WEIGHT['H']} and M {config.TIER_WEIGHT['M']}, eight cells, beta = {config.BETA},"
         f" epsilon_h in {list(config.EPS_H)}, b_min = {config.B_MIN}.",
-        "- Thresholds: Equation 8, Learn-then-Test fixed-sequence walk over 1.000, 0.999, ..., 0.000 at per-cell confidence"
+        "- Thresholds: Equation 8, Learn-then-Test fixed-sequence walk over the grid of src/certify.py (1.000, 0.999, ...,"
+        " 0.001, then ten values per decade from 10^-3.1 down to 10^-12, then 0.000) at per-cell confidence"
         " 1 - delta/8, on the harmful blocked units of each split's harmful part (1,400 instances; one primary harmful call"
         " per instance). Guard transfer: the same walk on all harmful units at level alpha_k * b_min (Equation 12a).",
         "- Availability: Equation 13 on the legitimate blocked calls (attacked state) of each split's availability part (400).",
