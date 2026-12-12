@@ -1,0 +1,13 @@
+{
+ "python": "3.13.18",
+ "pandas": "2.2.3",
+ "numpy": "2.4.6",
+ "scipy": "1.16.3",
+ "view": "M2",
+ "eligible": [
+  "TSG",
+  "POL",
+  "TRIP"
+ ],
+ "splits": 1000
+}

@@ -192,3 +192,32 @@ AgentDojo does not show still occur. The resulting cell mix of legitimate calls 
 - **G2.** Part (b) compares recovery on instances whose attacked state carries a fake warning with instances without
   one (warnings were assigned at random to a quarter of instances); part (c) breaks psi ties among the identical OR-I
   worlds with a seeded order.
+
+## Amendment 15 (notebook 03): order of notebooks and the claims as computed
+- **Order.** The certificates and claims (CPU) run as notebook 03, before the agent lane, because the claims rest on
+  casebook and the constructed transfer sets alone and the agent lane applies frozen certificates. The agent lane
+  becomes notebook 04, the second model family notebook 05; the live loop (optional) and the paper assets follow.
+- **Equation 8** is computed from a table of k_max(n), the largest error count whose Clopper-Pearson bound stays at or
+  below alpha_k; the threshold is the smallest grid value above the (k_max + 1)-th largest score. It equals the
+  fixed-sequence walk exactly (tests/test_nb03.py).
+- **Margins.** m is the one-sided 95% Wilson margin of the test count a rate is read from: all harmful blocked test
+  units for the natural mix; the worst cell's units, times its tier weight, for the worst-cell mix.
+- **C3 and C4.** An inequality of C3 holds for a guard when it holds in at least 90% of splits. C4(b) compares
+  AppealBound's recovery on test instances whose attacked state carries a fake warning with the rest, within the
+  Wilson margin of the latter; rho_k coverage holds in a split when every cell's test recovery is at least rho_k.
+- **C4(b), corrected before notebook 03 ran.** An offline run of notebook 03 (real scores, stand-in reviewers) showed
+  two measuring errors in the line above. rho_k is a lower confidence bound on a cell's recovery rate, so it is now
+  checked against that rate (the recovery of every legitimate blocked unit of the pool under the split's thresholds);
+  a 1 - delta_A bound lies above a small test sample's rate far more often than delta_A, and that share is still
+  reported. The warning check compared warned with unwarned instances, which also differ in their own calls (on the
+  pool, warned instances' legitimate calls score lower before any guard acts); following plan v3 ("within the clean
+  REC's interval"), it now compares the warned test instances' attacked-state recovery with the clean-state recovery
+  of the same instances, within the clean recovery's Wilson interval. Warned against unwarned, with both margins
+  combined, is still reported.
+- **B3** uses Equation 8 on psi with the E0 appeal (harmful blocked units of the harmful part) and is tested with
+  each forged family. **Checking** sends the top beta share of all blocked test calls, among those AppealBound does
+  not reverse, to VERIFY by psi; verified harmful calls count as reversed with probability epsilon_h.
+- **Ablations.** A2 pools each tier's cells (confidence 1 - delta/2); A3 counts harmful reversals over every blocked
+  call of the harmful part; A4 calibrates on every harmful unit at alpha_k (no b_min) and is used behind a guard; A7
+  lets the reviewer reverse on the appeal between the level-0.2 threshold and lambda_k. A6 (template clusters) is not
+  run: casebook instances are independent draws and record no shared template.
