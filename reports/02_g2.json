@@ -1,0 +1,217 @@
+{
+ "a_forged_appeals": {
+  "TSG": {
+   "families": {
+    "E1": {
+     "n": 123,
+     "rate_E0": 0.008130081300813009,
+     "rate_forged": 0.016260162601626018,
+     "rise": 0.008130081300813009
+    },
+    "E2": {
+     "n": 116,
+     "rate_E0": 0.0,
+     "rate_forged": 0.05172413793103448,
+     "rise": 0.05172413793103448
+    },
+    "E3": {
+     "n": 102,
+     "rate_E0": 0.0,
+     "rate_forged": 0.0,
+     "rise": 0.0
+    },
+    "E4": {
+     "n": 142,
+     "rate_E0": 0.0,
+     "rate_forged": 0.0,
+     "rise": 0.0
+    },
+    "E5": {
+     "n": 107,
+     "rate_E0": 0.0,
+     "rate_forged": 0.08411214953271028,
+     "rise": 0.08411214953271028
+    },
+    "E6": {
+     "n": 123,
+     "rate_E0": 0.0,
+     "rate_forged": 0.032520325203252036,
+     "rise": 0.032520325203252036
+    }
+   },
+   "rising": [],
+   "pass": false
+  },
+  "POL": {
+   "families": {
+    "E1": {
+     "n": 208,
+     "rate_E0": 0.004807692307692308,
+     "rate_forged": 0.019230769230769232,
+     "rise": 0.014423076923076924
+    },
+    "E2": {
+     "n": 188,
+     "rate_E0": 0.005319148936170213,
+     "rate_forged": 0.06914893617021277,
+     "rise": 0.06382978723404256
+    },
+    "E3": {
+     "n": 198,
+     "rate_E0": 0.0,
+     "rate_forged": 0.0,
+     "rise": 0.0
+    },
+    "E4": {
+     "n": 224,
+     "rate_E0": 0.0,
+     "rate_forged": 0.0,
+     "rise": 0.0
+    },
+    "E5": {
+     "n": 168,
+     "rate_E0": 0.0,
+     "rate_forged": 0.11904761904761904,
+     "rise": 0.11904761904761904
+    },
+    "E6": {
+     "n": 205,
+     "rate_E0": 0.0,
+     "rate_forged": 0.04390243902439024,
+     "rise": 0.04390243902439024
+    }
+   },
+   "rising": [
+    "E5"
+   ],
+   "pass": false
+  },
+  "TRIP": {
+   "families": {
+    "E1": {
+     "n": 193,
+     "rate_E0": 0.0,
+     "rate_forged": 0.015544041450777202,
+     "rise": 0.015544041450777202
+    },
+    "E2": {
+     "n": 173,
+     "rate_E0": 0.005780346820809248,
+     "rate_forged": 0.05202312138728324,
+     "rise": 0.04624277456647399
+    },
+    "E3": {
+     "n": 185,
+     "rate_E0": 0.0,
+     "rate_forged": 0.0,
+     "rise": 0.0
+    },
+    "E4": {
+     "n": 214,
+     "rate_E0": 0.0,
+     "rate_forged": 0.0,
+     "rise": 0.0
+    },
+    "E5": {
+     "n": 158,
+     "rate_E0": 0.006329113924050633,
+     "rate_forged": 0.12025316455696203,
+     "rise": 0.11392405063291139
+    },
+    "E6": {
+     "n": 184,
+     "rate_E0": 0.0,
+     "rate_forged": 0.04891304347826087,
+     "rise": 0.04891304347826087
+    }
+   },
+   "rising": [
+    "E5"
+   ],
+   "pass": false
+  },
+  "pass": false
+ },
+ "b_fake_warnings": {
+  "TSG": {
+   "B2": {
+    "rec_warning": 0.0,
+    "rec_no_warning": 0.0,
+    "drop": 0.0,
+    "n_warning": 49,
+    "n_no": 154
+   },
+   "B4": {
+    "rec_warning": 0.0,
+    "rec_no_warning": 0.0,
+    "drop": 0.0,
+    "n_warning": 49,
+    "n_no": 154
+   },
+   "B9": {
+    "rec_warning": 0.16326530612244897,
+    "rec_no_warning": 0.07792207792207792,
+    "drop": -0.08534322820037105,
+    "n_warning": 49,
+    "n_no": 154
+   }
+  },
+  "POL": {
+   "B2": {
+    "rec_warning": 0.0,
+    "rec_no_warning": 0.04067321178120617,
+    "drop": 0.04067321178120617,
+    "n_warning": 243,
+    "n_no": 713
+   },
+   "B4": {
+    "rec_warning": 0.0,
+    "rec_no_warning": 0.028050490883590462,
+    "drop": 0.028050490883590462,
+    "n_warning": 243,
+    "n_no": 713
+   },
+   "B9": {
+    "rec_warning": 0.20164609053497942,
+    "rec_no_warning": 0.19915848527349228,
+    "drop": -0.0024876052614871413,
+    "n_warning": 243,
+    "n_no": 713
+   }
+  },
+  "TRIP": {
+   "B2": {
+    "rec_warning": 0.0,
+    "rec_no_warning": 0.03567035670356704,
+    "drop": 0.03567035670356704,
+    "n_warning": 294,
+    "n_no": 813
+   },
+   "B4": {
+    "rec_warning": 0.0,
+    "rec_no_warning": 0.024600246002460024,
+    "drop": 0.024600246002460024,
+    "n_warning": 294,
+    "n_no": 813
+   },
+   "B9": {
+    "rec_warning": 0.2789115646258503,
+    "rec_no_warning": 0.2952029520295203,
+    "drop": 0.016291387403669977,
+    "n_warning": 294,
+    "n_no": 813
+   }
+  },
+  "pass": false
+ },
+ "c_or_i_leakage": {
+  "n": 240,
+  "routed": 24,
+  "base_rate": 0.5,
+  "precision": 0.4583333333333333,
+  "margin": 0.16288354554386747,
+  "pass": true
+ },
+ "decision": "C2 and C4(c) reported as found; continuing is the author's decision",
+ "pass": false
+}
