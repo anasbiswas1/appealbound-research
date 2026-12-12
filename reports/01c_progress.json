@@ -1,0 +1,46 @@
+{
+ "qwen": {
+  "pol": {
+   "requests": 4142,
+   "unparsed": 26,
+   "mean_tools": 1.47
+  },
+  "scores_Q1": {
+   "views": 23756,
+   "missing": 0,
+   "overflow": 0
+  },
+  "b5b": {
+   "cases": 2729,
+   "unparsed": 214,
+   "reversed": 272
+  },
+  "dev_Q2_share_yes": 0.072,
+  "option": null,
+  "calls": {
+   "live": {
+    "pol": 380,
+    "score": 2194,
+    "b5b": 177
+   },
+   "overflow": {
+    "pol": 0,
+    "score": 0,
+    "b5b": 0
+   },
+   "truncated": {
+    "pol": 0,
+    "score": 0,
+    "b5b": 0
+   },
+   "max_prompt_tokens": {
+    "pol": 377,
+    "score": 898,
+    "b5b": 826
+   }
+  }
+ },
+ "tsg": {},
+ "qwen14": {},
+ "full": {}
+}

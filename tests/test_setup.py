@@ -1,6 +1,8 @@
 """CPU tests for notebook 00 (python -m pytest -q tests)."""
 import json
 import sys
+
+import numpy as np
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
@@ -25,7 +27,8 @@ def test_unit_requirements_match_plan():
 
 
 def test_ltt_threshold_and_uncertified_cell():
-    assert certify.ltt_threshold([0.0] * 100, 0.05, 0.0125) == 0.001
+    assert certify.ltt_threshold([0.0] * 100, 0.05, 0.0125) == float(certify.GRID[-2])     # smallest positive value
+    assert abs(certify.GRID[-2] - 1e-12) < 1e-24 and np.all(np.diff(certify.GRID) < 0)
     assert certify.ltt_threshold([0.9] * 100, 0.05, 0.0125) == 0.901
     assert certify.ltt_threshold([0.9] * 10, 0.05, 0.0125) is None       # too few units: never certified
     assert certify.ltt_threshold([], 0.05, 0.0125) is None

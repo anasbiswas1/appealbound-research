@@ -197,7 +197,7 @@ def g1_table(res: dict) -> pd.DataFrame:
 
 # ============================================================ preregistration
 def preregistration(g0b_out: dict, g1_out: dict, versions: dict, family: str = "qwen", question: str = "Q1",
-                    source: str = "notebook 01") -> str:
+                    source: str = "notebook 01", report: str = "reports/01_g1.json") -> str:
     v = g1_out["chosen_view"]
     elig = g0b_out["eligible_guards"]
     unc = {g: g0b_out["guards"][g]["tier_M_uncertified"] for g in elig}
@@ -231,7 +231,7 @@ def preregistration(g0b_out: dict, g1_out: dict, versions: dict, family: str = "
         " C5 guard transfer; C6 routing. Margin m: one-sided 95% Wilson margin of the test count in a split. A claim holds"
         " in at least 90% of splits where the plan says so.",
         "",
-        f"## Development results that fixed these choices ({'reports/01b_g1.json' if source != 'notebook 01' else 'reports/01_g1.json'})",
+        f"## Development results that fixed these choices ({report})",
     ]
     def f(x):
         return "n/a" if x is None else f"{x:.3f}"

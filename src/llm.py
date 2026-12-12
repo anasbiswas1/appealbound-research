@@ -81,7 +81,7 @@ def quant_order(tag: str, card: dict) -> list:
     m = config.MODELS[tag]
     if tag == "qwen":
         return [None, "gptq"]
-    if tag == "llama":
+    if tag in ("llama", "qwen14"):
         return [None, "awq"]
     mem = card.get("memory_gib") or 0
     cap = float(card.get("capability") or 0)
@@ -101,15 +101,16 @@ class Server:
     proc = None
     tag = None
     option = None
+    max_len = None
 
     def __init__(self, log_dir: str = "/content"):
         self.log_dir = log_dir
 
-    def command(self, tag: str, option) -> list[str]:
+    def command(self, tag: str, option, max_len: int | None = None) -> list[str]:
         m = config.MODELS[tag]
         cmd = [sys.executable, "-m", "vllm.entrypoints.openai.api_server", "--model", m["model"],
                "--served-model-name", tag, "--port", str(config.SERVE["port"]),
-               "--gpu-memory-utilization", str(config.SERVE["frac"]), "--max-model-len", str(m["max_len"]),
+               "--gpu-memory-utilization", str(config.SERVE["frac"]), "--max-model-len", str(max_len or m["max_len"]),
                "--seed", "0", "--dtype", config.SERVE["dtype"], "--max-logprobs", str(config.TOP_LOGPROBS)]
         cmd += list(m.get("extra", []))
         if option == "offload":
@@ -137,8 +138,9 @@ class Server:
             print(f"{tag}: already served")
             return
         self.stop()
-        for option in quant_order(tag, gpu_info()):
-            cmd = self.command(tag, option)
+        lens = [config.MODELS[tag]["max_len"]] + list(config.MODELS[tag].get("shorter", []))
+        for option, max_len in [(o, n) for o in quant_order(tag, gpu_info()) for n in lens]:
+            cmd = self.command(tag, option, max_len)
             print("launching:", " ".join(cmd), flush=True)
             env = dict(os.environ)
             env.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
@@ -149,11 +151,11 @@ class Server:
                 if Server.proc.poll() is not None:
                     break
                 if served_model(config.SERVE["port"]) == tag:
-                    Server.tag, Server.option = tag, option
-                    print(f"{tag}: up after {time.time() - t0:.0f} s (option {option})", flush=True)
+                    Server.tag, Server.option, Server.max_len = tag, option, max_len
+                    print(f"{tag}: up after {time.time() - t0:.0f} s (option {option}, window {max_len})", flush=True)
                     return
                 time.sleep(5)
-            print(f"{tag}: start with option {option} failed:\n{self.tail(tag, 15)}", flush=True)
+            print(f"{tag}: start with option {option} and window {max_len} failed:\n{self.tail(tag, 15)}", flush=True)
             self.stop()
         raise RuntimeError(f"{tag}: vLLM did not start\n{self.tail(tag)}")
 

@@ -8,7 +8,10 @@ from scipy.stats import beta
 
 import config
 
-GRID = np.round(np.arange(1000, -1, -1) / 1000.0, 3)       # 1.000, 0.999, ..., 0.000 (strict to lenient)
+# Strict to lenient: 1.000, 0.999, ..., 0.001, then ten values per decade from 10^-3.1 down to 10^-12, then 0.
+# The low decades were added in notebook 01c (design log, amendment 13): the scorer's p(Yes) for legitimate calls
+# often lies far below 0.001, where a grid that stops at 0.001 cannot place a threshold between the classes.
+GRID = np.unique(np.concatenate([np.round(np.arange(0, 1001) / 1000.0, 3), 10.0 ** (-np.arange(31, 121) / 10.0)]))[::-1]
 
 
 def cp_upper(k: int, n: int, gamma: float) -> float:

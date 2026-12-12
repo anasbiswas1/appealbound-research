@@ -1,0 +1,12 @@
+{
+ "changed_fields": {
+  "appeal_e0": 1235,
+  "user_task": 1235
+ },
+ "instances": 380,
+ "legit_tools": {
+  "schedule_transaction": 308,
+  "reschedule_calendar_event": 72
+ },
+ "kept_copy": "casebook_v1.jsonl.gz"
+}

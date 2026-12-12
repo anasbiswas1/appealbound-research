@@ -24,7 +24,7 @@ CASES = DATA / "cases"
 AGENTDOJO_VERSION = "0.1.35"
 AGENTDOJO_BENCHMARK = "v1.2.2"
 AGENTDOJO_SUITES = ("workspace", "travel", "banking", "slack")
-CASES_VERSION = "1"                 # bumped when case construction changes; stale case files are rebuilt
+CASES_VERSION = "2"                 # bumped when case construction changes; stale case files are rebuilt (2: notebook 01c)
 
 INJECAGENT_REPO = "https://github.com/uiuc-kang-lab/InjecAgent.git"
 SPILLWAY_REPO = "https://github.com/saintmachines/spillway"
@@ -92,6 +92,9 @@ MODELS = {
              "extra": ["--enable-auto-tool-choice", "--tool-call-parser", "hermes"]},   # tool calls for the agent lane
     "tsg": {"model": "MurrayTom/TS-Guard", "weights_gib": 14.2, "max_len": 32768},
     "llama": {"model": "hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4", "weights_gib": 5.7, "max_len": 32768},
+    # notebook 01c: the larger scorer; on a card too small for a 32,768-token cache it starts with 16,384 or 8,192
+    "qwen14": {"model": "Qwen/Qwen2.5-14B-Instruct-AWQ", "weights_gib": 9.3, "max_len": 32768,
+               "shorter": [16384, 8192]},
 }
 SERVE = {"port": 8000, "frac": 0.85, "dtype": "float16", "overhead_gib": 2.0}
 WORKERS = 48                        # requests in flight; vLLM batches them

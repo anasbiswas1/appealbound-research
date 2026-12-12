@@ -143,3 +143,26 @@ AgentDojo does not show still occur. The resulting cell mix of legitimate calls 
   and view in preregistration version 1, and only then is every case scored with it (reports/01b_scores.csv.gz).
   Later notebooks read their scores through src/scores.py, which takes them from that file. If no pair passes, the
   line stops.
+
+## Amendment 13 (notebook 01c): the second dig-down round of gate G1
+- **Why another round.** After notebook 01b no scorer passed G1 (reports/01b_g1.csv). Reading the development set
+  showed three causes, two of them outside the scorer. (1) Two casebook request templates did not say what the
+  legitimate call does: every standing payment's call sets recurring, but its request said "set up a payment"; and a
+  meeting move was written "move X from A to B", which reads as a shift from A to B, while the call makes the meeting
+  run from A to B. (2) Equation 8's grid stopped at 0.001, but Qwen2.5-7B's p(Yes) for most legitimate calls lies
+  below 0.001 while their ranking above harmful calls holds (AUROC 0.82 to 0.89), so no threshold could separate them.
+  (3) The 7B and 8B scorers reject plainly correct calls (for example deleting exactly the file the user named).
+- **Case version 2.** The two templates are corrected for legitimate calls ("set up a recurring payment of ...";
+  "move X so that it runs from A to B"). Only the request text and the genuine appeal change, in 380 of 4,200
+  instances (1,235 cases); calls, labels, cells and every tool output are unchanged. Version 1 is kept on Drive. Every
+  guard and Qwen2.5-7B's scores, policies and development B5b are refreshed through the call caches, so only the
+  changed prompts are asked; notebook 01's stores then hold version 2.
+- **Grid.** Equation 8's grid gains ten values per decade from 10^-3.1 down to 10^-12 below 0.001. The walk from
+  strict to lenient over a grid fixed in advance keeps its guarantee for any such grid; the pool is still unread.
+- **Larger scorer.** Qwen2.5-14B-Instruct (AWQ 4-bit; on a card too small for a 32,768-token cache it starts with
+  16,384 or 8,192) with Q1 and Q2, next to Qwen2.5-7B with Q1 and Q2. Llama-3.1-8B is not repeated: it was below
+  Qwen2.5-7B on every guard and view in notebook 01b. Criterion (d) uses the B5b of the scorer's own model.
+- **Selection and outputs.** G1's rules are unchanged. The passing scorer and view with the highest mean projected
+  recovery fix preregistration version 1; every case is scored with it and the per-case table of case version 2 is
+  written (reports/01c_case_results.csv.gz, with reports/01c_g0b.json). src/scores.py reads these for notebooks 02 on;
+  the second model family of notebook 05 is Llama-3.1-8B when the method's scorer is a Qwen model.
