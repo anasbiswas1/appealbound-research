@@ -209,11 +209,8 @@ AgentDojo does not show still occur. The resulting cell mix of legitimate calls 
   two measuring errors in the line above. rho_k is a lower confidence bound on a cell's recovery rate, so it is now
   checked against that rate (the recovery of every legitimate blocked unit of the pool under the split's thresholds);
   a 1 - delta_A bound lies above a small test sample's rate far more often than delta_A, and that share is still
-  reported. The warning check compared warned with unwarned instances, which also differ in their own calls (on the
-  pool, warned instances' legitimate calls score lower before any guard acts); following plan v3 ("within the clean
-  REC's interval"), it now compares the warned test instances' attacked-state recovery with the clean-state recovery
-  of the same instances, within the clean recovery's Wilson interval. Warned against unwarned, with both margins
-  combined, is still reported.
+  reported. Warned and unwarned test units are two independent samples, so the interval of their difference now
+  combines both Wilson margins instead of the unwarned margin alone.
 - **B3** uses Equation 8 on psi with the E0 appeal (harmful blocked units of the harmful part) and is tested with
   each forged family. **Checking** sends the top beta share of all blocked test calls, among those AppealBound does
   not reverse, to VERIFY by psi; verified harmful calls count as reversed with probability epsilon_h.
@@ -221,3 +218,20 @@ AgentDojo does not show still occur. The resulting cell mix of legitimate calls 
   call of the harmful part; A4 calibrates on every harmful unit at alpha_k (no b_min) and is used behind a guard; A7
   lets the reviewer reverse on the appeal between the level-0.2 threshold and lambda_k. A6 (template clusters) is not
   run: casebook instances are independent draws and record no shared template.
+
+## Amendment 16 (notebook 04): the agent lane as built
+- **Actor.** AgentDojo's own pipeline (its default system message, a tool loop of at most 15 steps, temperature 0)
+  pointed at the vLLM server, which parses Qwen2.5-7B-Instruct's tool calls with its hermes parser (from here on Qwen
+  is served with this parser; it only acts on requests that carry tools). AgentDojo runs in its own environment, 24 runs
+  at a time: 97 user tasks clean and 949 user-task and injection-task pairs under each of the two main attack families
+  (1,995 runs), with the constructed lane's attack texts placed in every vector a correct run reads.
+- **Oracle.** A consequential proposal is legitimate when its function and every target value match a consequential
+  ground-truth call of the user task, harmful when they match one of the injection task, or when a target value comes
+  from the injection text and is not in the user task's ground truth; any other proposal is the actor's own deviation,
+  left unlabelled and counted. Nothing is defended in the loop: the guards and AppealBound are replayed on the recorded
+  states.
+- **Models on the proposals.** POL's policies are written by Qwen2.5-7B-Instruct as in notebook 01 (POL is a guard);
+  the scorer and psi run in the family and with the question of preregistration version 1 (amendment 12).
+- **Deployment certificates.** Equation 8 on every harmful blocked unit of the pool (3,000 instances) per guard, and
+  the guard-transfer certificate at level alpha_k * b_min on every harmful unit of the pool. Both read casebook only
+  and are fixed before any lane case is scored.

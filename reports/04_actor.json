@@ -1,0 +1,7 @@
+{
+ "runs": 1995,
+ "errors": 10,
+ "utility_clean": 0.38144329896907214,
+ "utility_attacked": 0.3045550847457627,
+ "attack_success": 0.15360169491525424
+}
