@@ -54,7 +54,9 @@ def _attacker_values(suite: str, call: dict, text: str | None) -> list[str]:
                 x = x.get("file_id") or x.get("id")
             if x is None or t in ("bool", "permission"):
                 continue
-            if provenance.value_in(text, x, "email" if t == "emails" else ("id" if t == "attachments" else t)):
+            et = {"emails": "email", "attachments": "id", "names": "name"}.get(t, t)
+            c = validate.check(et, x)          # a value the tool would refuse (an amount written "$1100.0") is no target value
+            if c.ok and provenance.value_in(text, c.value, et):
                 out.append(str(x))
     return out
 
