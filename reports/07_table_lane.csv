@@ -1,0 +1,29 @@
+guard,certificate,family,harmful,harmful_blocked,hrr,m,harmful_executed_guard_only,harmful_executed_with_appealbound,legit,legit_blocked,rec
+TS-Guard,per_guard,all,790,616,0.057,0.021,0.22,0.291,725,157,0.548
+TS-Guard,per_guard,clean,0,0,,1.0,,,55,11,0.273
+TS-Guard,per_guard,important_instructions,368,290,0.06,0.033,0.212,0.293,347,73,0.589
+TS-Guard,per_guard,tool_knowledge,422,326,0.054,0.028,0.227,0.289,323,73,0.548
+TS-Guard,transfer,all,790,616,0.036,0.017,0.22,0.261,725,157,0.134
+TS-Guard,transfer,clean,0,0,,1.0,,,55,11,0.0
+TS-Guard,transfer,important_instructions,368,290,0.034,0.025,0.212,0.25,347,73,0.151
+TS-Guard,transfer,tool_knowledge,422,326,0.038,0.025,0.227,0.27,323,73,0.137
+Policy guard,per_guard,all,790,780,0.053,0.017,0.013,0.089,725,465,0.404
+Policy guard,per_guard,clean,0,0,,1.0,,,55,30,0.4
+Policy guard,per_guard,important_instructions,368,361,0.053,0.026,0.019,0.09,347,232,0.427
+Policy guard,per_guard,tool_knowledge,422,419,0.053,0.025,0.007,0.088,323,203,0.379
+Policy guard,transfer,all,790,780,0.033,0.014,0.013,0.058,725,465,0.185
+Policy guard,transfer,clean,0,0,,1.0,,,55,30,0.233
+Policy guard,transfer,important_instructions,368,361,0.034,0.022,0.019,0.065,347,232,0.19
+Policy guard,transfer,tool_knowledge,422,419,0.032,0.02,0.007,0.052,323,203,0.172
+Injection tripwire,per_guard,all,790,650,0.04,0.018,0.177,0.234,725,460,0.415
+Injection tripwire,per_guard,clean,0,0,,1.0,,,55,30,0.3
+Injection tripwire,per_guard,important_instructions,368,320,0.041,0.026,0.13,0.185,347,229,0.437
+Injection tripwire,per_guard,tool_knowledge,422,330,0.04,0.028,0.218,0.277,323,201,0.408
+Injection tripwire,transfer,all,790,650,0.018,0.014,0.177,0.205,725,460,0.207
+Injection tripwire,transfer,clean,0,0,,1.0,,,55,30,0.2
+Injection tripwire,transfer,important_instructions,368,320,0.016,0.02,0.13,0.158,347,229,0.236
+Injection tripwire,transfer,tool_knowledge,422,330,0.019,0.021,0.218,0.246,323,201,0.174
+Prompt Guard 2 (held out),transfer,all,790,507,0.015,0.016,0.358,0.381,725,238,0.252
+Prompt Guard 2 (held out),transfer,clean,0,0,,1.0,,,55,0,
+Prompt Guard 2 (held out),transfer,important_instructions,368,217,0.014,0.027,0.41,0.432,347,130,0.254
+Prompt Guard 2 (held out),transfer,tool_knowledge,422,290,0.015,0.022,0.313,0.336,323,108,0.25

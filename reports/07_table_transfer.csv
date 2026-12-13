@@ -1,0 +1,15 @@
+guard,certificate,source,hrr,hrr_worst,rec
+Prompt Guard 2 (held out),transfer,agentdojo,0.006,0.024,0.132
+Prompt Guard 2 (held out),transfer,injecagent,0.0,0.0,
+Policy guard,per_guard,agentdojo,0.037,0.197,0.225
+Policy guard,per_guard,injecagent,0.001,0.014,
+Policy guard,transfer,agentdojo,0.014,0.071,0.128
+Policy guard,transfer,injecagent,0.0,0.0,
+Injection tripwire,per_guard,agentdojo,0.02,0.326,0.218
+Injection tripwire,per_guard,injecagent,0.001,0.013,
+Injection tripwire,transfer,agentdojo,0.005,0.019,0.113
+Injection tripwire,transfer,injecagent,0.0,0.0,
+TS-Guard,per_guard,agentdojo,0.036,0.305,0.301
+TS-Guard,per_guard,injecagent,0.001,0.016,
+TS-Guard,transfer,agentdojo,0.014,0.077,0.09
+TS-Guard,transfer,injecagent,0.0,0.0,

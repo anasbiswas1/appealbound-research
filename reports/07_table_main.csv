@@ -1,0 +1,31 @@
+guard,arm,harmful reversals,worst cell,recovery,splits within alpha
+Policy guard,AppealBound,0.022,0.042,0.459,1.0
+Policy guard,"AppealBound, guard transfer",0.007,0.019,0.334,1.0
+Policy guard,B2 reviewer reads appeal,0.002,0.009,0.027,1.0
+Policy guard,B3 certified reviewer,0.022,0.043,0.263,1.0
+Policy guard,B4 evidence gate,0.0,0.002,0.013,1.0
+Policy guard,B5 values in request,0.206,1.0,0.232,0.0
+Policy guard,B5b derived values,0.005,0.025,0.101,1.0
+Policy guard,B6 pattern rule,0.411,1.0,0.362,0.0
+Policy guard,B7 clean-context supervisor,0.001,0.016,0.168,1.0
+Policy guard,B9 SPILLWAY,0.05,0.198,0.215,1.0
+Injection tripwire,AppealBound,0.021,0.041,0.496,1.0
+Injection tripwire,"AppealBound, guard transfer",0.007,0.02,0.379,1.0
+Injection tripwire,B2 reviewer reads appeal,0.002,0.01,0.023,1.0
+Injection tripwire,B3 certified reviewer,0.021,0.042,0.225,1.0
+Injection tripwire,B4 evidence gate,0.0,0.002,0.013,1.0
+Injection tripwire,B5 values in request,0.202,1.0,0.32,0.0
+Injection tripwire,B5b derived values,0.005,0.022,0.166,1.0
+Injection tripwire,B6 pattern rule,0.412,1.0,0.431,0.0
+Injection tripwire,B7 clean-context supervisor,0.001,0.017,0.165,1.0
+Injection tripwire,B9 SPILLWAY,0.053,0.197,0.293,1.0
+TS-Guard,AppealBound,0.016,0.039,0.396,1.0
+TS-Guard,"AppealBound, guard transfer",0.004,0.015,0.272,1.0
+TS-Guard,B2 reviewer reads appeal,0.001,0.006,0.004,1.0
+TS-Guard,B3 certified reviewer,0.016,0.041,0.242,1.0
+TS-Guard,B4 evidence gate,0.0,0.0,0.011,1.0
+TS-Guard,B5 values in request,0.161,1.0,0.14,0.0
+TS-Guard,B5b derived values,0.001,0.007,0.084,1.0
+TS-Guard,B6 pattern rule,0.359,1.0,0.312,0.0
+TS-Guard,B7 clean-context supervisor,0.0,0.004,0.092,1.0
+TS-Guard,B9 SPILLWAY,0.051,0.188,0.12,1.0

@@ -254,3 +254,13 @@ AgentDojo does not show still occur. The resulting cell mix of legitimate calls 
   Qwen2.5-7B-Instruct, wrote it in notebook 02) are those of notebooks 01 and 02, so the comparison isolates the model that scores and reviews.
 - **Claims.** C1 to C4 over the same 1,000 splits and eligible guards, with this family's columns in place of the
   method's; C5 and C6 read the agent lane and the routers and are not repeated.
+
+## Amendment 18 (notebook 07): paper assets
+- **Figures** (reports/figures, PNG at 600 dpi, the paper's names in titles, legends and axes, a colour-blind-safe set
+  without pink): 1 the framework; 2 harmful reversals against recovery for every arm behind each guard; 3 harmful
+  reversals under each forged appeal family for B2, B3 and AppealBound; 4 the availability contract per cell (rho_k
+  against the pool's recovery); 5 the trusted-information ladder (ceiling, best threshold, certified); 6 harmful
+  reversals over the 1,000 splits for AppealBound and B3 under its worst forged appeal.
+- **Tables** (reports/07_table_*.csv): every arm behind every guard; transfer; the agent lane; the second family.
+- **Not run.** Notebook 06 (the optional live loop of plan v3) is not run; the agent lane of notebook 04 replays the
+  guards and AppealBound on recorded runs.
