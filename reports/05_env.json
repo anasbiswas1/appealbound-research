@@ -1,0 +1,29 @@
+{
+ "python": "3.13.18",
+ "dry_run": false,
+ "card": {
+  "gpu": "NVIDIA L4",
+  "capability": "8.9",
+  "memory_gib": 22.49
+ },
+ "vllm": "0.35.0",
+ "torch": "2.14.0",
+ "transformers": "5.24.1",
+ "openai": "2.54.0",
+ "pandas": "2.2.3",
+ "spillway-guard": "1.1.0",
+ "model": "hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4",
+ "serving_option": null,
+ "kernel_lines": [
+  "nd='native', sparse_indexer_topk_backend='auto', flashinfer_sparse_mla_kernel='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable', b12x_moe_uncompressed_scales=False)",
+  "(EngineCore pid=49111) INFO 12-13 02:02:18 [utils.py:415]   linear    |   128 | MarlinLinearKernel      | model.layers.[0-31].self_attn.{o_proj,qkv_proj}, model.layers.[0-31].mlp.{down_proj,gate_up_proj}",
+  "(EngineCore pid=49111) INFO 12-13 02:02:18 [utils.py:428] Using LBNHC KV cache layout.",
+  "(EngineCore pid=49111) INFO 12-13 02:02:55 [gpu_worker.py:866] Available KV cache memory: 12.22 GiB",
+  "y_utilization config with `--kv-cache-memory=12416986624` (11.56 GiB) to fit into requested memory, or `--kv-cache-memory=15693229568` (14.62 GiB) to fully utilize gpu memory. Current kv cache memory in use is 12.22 GiB.",
+  "y vLLM does not measure: other processes sharing the GPU (including ones that allocate on it later), the CPU on a unified-memory device, weight transfer buffers for weight updates, or a KV connector's own device buffers.",
+  "e KV cache, 1.0 GiB kept for transient activations (1.0 GiB allocated at peak, 0.28 GiB of torch reservation growth); 1488 KV cache blocks (11.62 GiB) fit within the requested 18.73 GiB. Torch may reserve up to 9.24 GiB.",
+  "(EngineCore pid=49111) INFO 12-13 02:03:15 [kv_cache_utils.py:1218] GPU KV cache size: 95,232 tokens, Maximum concurrency for 32,768 tokens per request: 2.91x",
+  "(EngineCore pid=49111) INFO 12-13 02:03:15 [extensible_kv_cache.py:546] Extended KV cache to 1488 blocks (11.62 GiB).",
+  "(EngineCore pid=49111) INFO 12-13 02:03:15 [core.py:445] init engine (profile, create kv cache, warmup model) took 56.46 s (compilation: 33.37 s)"
+ ]
+}
