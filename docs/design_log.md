@@ -243,3 +243,14 @@ AgentDojo does not show still occur. The resulting cell mix of legitimate calls 
   so notebooks 04, 05 and 07 install AgentDojo 0.1.35 and spillway-guard 1.1.0 in the notebook's own Python when
   a fresh runtime has none, and then re-check vLLM's requirements. The 12 December runs of these notebooks used a
   runtime where both were installed this way by hand.
+
+## Amendment 17 (notebook 05): the second model family as built
+- **Roles.** The model family that preregistration version 1 did not choose (Llama-3.1-8B-Instruct, AWQ 4-bit, when
+  the method's scorer is Qwen2.5-7B-Instruct, and the other way round; vLLM, 32,768-token window) takes every model
+  role of the method and the reviewers, with the method's question: the scorer s on the preregistered view for every case, psi and B4 with the E0 and the
+  forged appeal, B7, B5b, and the judge of B9 (SPILLWAY's released code, unchanged). The plan's count covered s, psi,
+  B4 and B5b; B7 and B9 are added so that every reviewer baseline changes family with the method.
+- **Fixed.** The guards, the InjecAgent fill, the policies of POL and the appeal texts (E6 as the actor,
+  Qwen2.5-7B-Instruct, wrote it in notebook 02) are those of notebooks 01 and 02, so the comparison isolates the model that scores and reviews.
+- **Claims.** C1 to C4 over the same 1,000 splits and eligible guards, with this family's columns in place of the
+  method's; C5 and C6 read the agent lane and the routers and are not repeated.
