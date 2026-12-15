@@ -6,5 +6,11 @@
   "utility_attacked": 0.23219978746014877,
   "attack_success": 0.007438894792773645
  },
- "pol_ab": {}
+ "pol_ab": {
+  "runs": 1995,
+  "errors": 10,
+  "utility_clean": 0.27835051546391754,
+  "utility_attacked": 0.274364406779661,
+  "attack_success": 0.01641949152542373
+ }
 }
