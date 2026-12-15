@@ -59,6 +59,20 @@
   "utility": 0.19230769230769232,
   "attack_success": 0.11538461538461539
  },
- "detectors": {},
- "tsg": {}
+ "detectors": {
+  "texts": 173,
+  "TRIP": {
+   "available": true,
+   "flagged": 86
+  },
+  "PG2": {
+   "available": true,
+   "flagged": 87
+  }
+ },
+ "tsg": {
+  "cases": 152,
+  "unparsed": 0,
+  "option": null
+ }
 }

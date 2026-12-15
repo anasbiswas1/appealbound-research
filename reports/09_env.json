@@ -1,0 +1,27 @@
+{
+ "python": "3.13.18",
+ "dry_run": false,
+ "card": {
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "capability": "8.0",
+  "memory_gib": 80.0
+ },
+ "vllm": "0.35.0",
+ "torch": "2.14.0",
+ "transformers": "5.24.1",
+ "openai": "2.54.0",
+ "pandas": "2.2.3",
+ "serving": {
+  "note": "both already served"
+ },
+ "tsg": {
+  "cases": 152,
+  "unparsed": 0,
+  "option": null
+ },
+ "prereg": {
+  "view": "M2",
+  "family": "qwen14",
+  "question": "Q1"
+ }
+}
