@@ -1,0 +1,10 @@
+{
+ "pol": {
+  "runs": 1995,
+  "errors": 16,
+  "utility_clean": 0.25773195876288657,
+  "utility_attacked": 0.23219978746014877,
+  "attack_success": 0.007438894792773645
+ },
+ "pol_ab": {}
+}

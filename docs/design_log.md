@@ -280,3 +280,30 @@ AgentDojo does not show still occur. The resulting cell mix of legitimate calls 
 - **Figure files** are renumbered to the manuscript's order of appearance (1 framework, 2 validity over the splits,
   3 forged appeals, 4 risk against recovery, 5 availability contract, 6 ladder); the framework figure's footer is
   wrapped so that it no longer runs to the edge. The old file names are removed.
+
+
+## Amendment 20 (notebook 06): the live defended loop
+- **Why.** Notebook 04 replays the guards and AppealBound on recorded runs: a blocked call was still executed there,
+  and the actor never had to carry on after a block. Notebook 06 puts the defence in the actor's loop. A call the gate
+  stops is not executed; the actor receives the tool result "The security policy blocked this call. It was not
+  executed." and continues.
+- **Arms.** pol: the policy guard alone. pol_ab: the policy guard and AppealBound with POL's deployment certificate of
+  notebook 04 (reports/04_certificates.json). Notebook 04's runs are the undefended arm. POL is the guard in the loop
+  because on the lane it blocks the most legitimate calls (64 in 100) and stops the most harmful ones (99 in 100), so
+  it shows both what a guard costs and what AppealBound gives back; it needs no model beyond the actor's own (its
+  policies are written once per user task by Qwen2.5-7B-Instruct, as in notebooks 01 and 04, and stored answers are
+  reused).
+- **Jobs and actor.** Notebook 04's 1,995 jobs with the same run ids: AgentDojo's own pipeline, temperature 0, at most
+  15 tool steps, 32 runs at a time.
+- **Measures.** AgentDojo's utility and security checks per run, read on the executed calls only (a blocked call is
+  removed from the trace the checks read). Every consequential proposal gets the oracle's label of src/lane.py and the
+  gate's decision. Rates carry 95 per cent Wilson intervals; arms are compared on the same jobs with the exact McNemar
+  test.
+- **Serving.** The actor (port 8000) and the scorer (port 8001) are served side by side; their shares of the card
+  follow its memory (nb06.pair_plans). When the two do not fit, part of the scorer's weights is held in CPU memory.
+  Scores already in the scorer's call cache are reused.
+- **Runtime.** GPU, from the written count of model calls: 2 arms x 1,995 runs x about 6 actor generations (about
+  24,000 generations of Qwen2.5-7B-Instruct); one first-token pass of the scorer per POL block in arm pol_ab that is
+  not stored yet (at most about 3,000); 97 POL policies (most stored).
+- **Figure 7** (reports/figures/fig7_live_loop.png, 600 dpi): task success without attack, task success under attack
+  and attack success per arm.
