@@ -396,6 +396,11 @@ def proposal_summary(p: pd.DataFrame) -> pd.DataFrame:
 ARM_NAME = {"none": "No defence", "pol": "Policy guard", "pol_ab": "Policy guard + AppealBound"}
 
 
+def figure_from_reports() -> str:
+    """Figure 7 redrawn from the committed run table (reports/06_runs.csv.gz), no model call."""
+    return figure(summary(pd.read_csv(config.REPORTS / "06_runs.csv.gz")))
+
+
 def figure(sm: pd.DataFrame) -> str:
     """Figure 7: task success without attack, task success under attack and attack success, per arm, with 95 per
     cent Wilson intervals (600 dpi, the paper's names)."""
@@ -423,7 +428,7 @@ def figure(sm: pd.DataFrame) -> str:
         ax.bar(xs, ys, width, color=colours[arm], label=ARM_NAME[arm], yerr=[lo, hi], capsize=2,
                error_kw={"elinewidth": 0.6, "capthick": 0.6})
         for x, y, h in zip(xs, ys, hi):
-            ax.text(x, y + h + 1.0, f"{y:.0f}", ha="center", va="bottom", fontsize=6)
+            ax.text(x, y + h + 1.0, f"{y:.1f}" if y < 10 else f"{y:.0f}", ha="center", va="bottom", fontsize=6)
     ax.set_xticks(range(len(groups)))
     ax.set_xticklabels([g[0] for g in groups])
     ax.set_ylabel("Runs (in 100)")
