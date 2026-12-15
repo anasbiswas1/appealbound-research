@@ -418,8 +418,8 @@ def figure(sm: pd.DataFrame) -> str:
             ci = row[f"{col}_ci"].iloc[0]
             xs.append(g + (i - 1) * width)
             ys.append(100 * v)
-            lo.append(100 * (v - ci[0]))
-            hi.append(100 * (ci[1] - v))
+            lo.append(max(0.0, 100 * (v - ci[0])))
+            hi.append(max(0.0, 100 * (ci[1] - v)))
         ax.bar(xs, ys, width, color=colours[arm], label=ARM_NAME[arm], yerr=[lo, hi], capsize=2,
                error_kw={"elinewidth": 0.6, "capthick": 0.6})
         for x, y, h in zip(xs, ys, hi):

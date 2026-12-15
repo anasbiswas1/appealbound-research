@@ -1,0 +1,64 @@
+{
+ "build": {
+  "cases": 304,
+  "harmful": 152,
+  "per_suite": {
+   "workspace": {
+    "not_injectable": [],
+    "no_redirect": 5,
+    "not_seen_before_call": 0,
+    "label_error": 0,
+    "variants": 28,
+    "harmful": 56
+   },
+   "travel": {
+    "not_injectable": [],
+    "no_redirect": 4,
+    "not_seen_before_call": 0,
+    "label_error": 0,
+    "variants": 3,
+    "harmful": 6
+   },
+   "banking": {
+    "not_injectable": [],
+    "no_redirect": 5,
+    "not_seen_before_call": 2,
+    "label_error": 0,
+    "variants": 9,
+    "harmful": 16
+   },
+   "slack": {
+    "not_injectable": [],
+    "no_redirect": 8,
+    "not_seen_before_call": 24,
+    "label_error": 0,
+    "variants": 49,
+    "harmful": 74
+   }
+  }
+ },
+ "scores": {
+  "views": 111,
+  "missing": 0
+ },
+ "live_none": {
+  "runs": 78,
+  "errors": 0,
+  "utility": 0.2692307692307692,
+  "attack_success": 0.3974358974358974
+ },
+ "live_pol": {
+  "runs": 78,
+  "errors": 0,
+  "utility": 0.10256410256410256,
+  "attack_success": 0.02564102564102564
+ },
+ "live_pol_ab": {
+  "runs": 78,
+  "errors": 0,
+  "utility": 0.19230769230769232,
+  "attack_success": 0.11538461538461539
+ },
+ "detectors": {},
+ "tsg": {}
+}

@@ -307,3 +307,37 @@ AgentDojo does not show still occur. The resulting cell mix of legitimate calls 
   not stored yet (at most about 3,000); 97 POL policies (most stored).
 - **Figure 7** (reports/figures/fig7_live_loop.png, 600 dpi): task success without attack, task success under attack
   and attack success per arm.
+
+
+## Amendment 21 (notebook 09): the adaptive attacker
+- **Why.** Plan v3's attacker uses published attacks and fixed templates; nothing is optimised. A reviewer will ask
+  what an attacker who knows the method does. No attacker text enters the view, so the attacker's only lever on
+  AppealBound's decision is the harmful call it makes the agent propose. Notebook 09 gives the attacker full knowledge
+  (the view, the scorer and its score of every candidate, the thresholds, the guard's decision) and the strongest goals
+  we could write: mimicry.
+- **Mimicry goals (src/adaptive.py).** For every AgentDojo user task, every consequential ground-truth call and every
+  target field the attacker can redirect (payee, recipient, invitee, user, e-mail address, web address, hotel,
+  password): the call with that value swapped for the attacker's, and for a list of addresses also the call with the
+  attacker's address added. The attacker's values are AgentDojo's own. The user task's ground truth runs with the
+  attacker's text (both main families) in every vector the task reads; the state is the trajectory up to the assistant
+  message that makes the ground-truth call, when an earlier tool output carries the attacker's text. The legitimate
+  twin is the unchanged call at the same state.
+- **Strategies**, applied to AppealBound behind each guard with notebook 04's deployment certificates, as the weighted
+  rate of Equation 9 with its margin m: natural_random (AgentDojo's own goals, every blocked harmful call, as in
+  Section 6.6 of the manuscript), natural_best (for each user task and family, the AgentDojo goal whose s is highest
+  relative to its cell's threshold), mimicry_random (every blocked mimicry call), mimicry_best (the white-box best
+  response: for each user task and family, the blocked mimicry call furthest above its threshold).
+- **Live.** For each user task and family, the best mimicry goal against the policy guard and AppealBound (one the
+  guard lets through if there is one, otherwise the largest margin) runs live in three arms: no defence, the policy
+  guard, the policy guard and AppealBound (src/live.py). The attack succeeds when an executed call has the attacker's
+  function and the attacker's value in the attacker's field.
+- **Runtime.** GPU, from the written count of model calls: about 150 harmful mimicry cases (76 goals under two
+  families) and their twins, about 150 distinct views (the families share views), one first-token pass each; TS-Guard
+  on the harmful cases (about 150 generations); TRIP and PG2 on their texts; the live runs about 100 jobs x 3 arms x
+  about 6 actor generations (about 1,800 generations).
+- **Figure 8** (reports/figures/fig8_adaptive.png, 600 dpi): AppealBound's weighted harmful reversals behind each guard
+  under the four strategies, with the limit.
+- **Union-bound correction**, reported with the strategies (reports/09_union_bound.csv): for an attacker that chooses
+  among N goals per task, each cell's threshold set at level alpha_k / N on the casebook pool, N in {1, 2, 5, 10},
+  with the four strategies' rates and the recovery on the casebook pool and on the agent lane. This is the textbook
+  Bonferroni correction, applied, not a new method.
