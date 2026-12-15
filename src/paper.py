@@ -1,5 +1,7 @@
-"""Paper assets (plan v3, Section 8, notebook 07): figures at 600 dpi with the paper's names, and the result tables,
-read only from the committed reports of notebooks 01c to 05. No model call."""
+"""Paper assets (plan v3, Section 8, notebooks 07 and 08): figures at 600 dpi with the paper's names, and the result
+tables, read only from the committed reports of notebooks 01c to 05. No model call. Figure files are numbered in the
+manuscript's order of appearance (design log, amendment 19): 1 framework, 2 validity, 3 forged appeals, 4 risk against
+recovery, 5 availability contract, 6 ladder."""
 from __future__ import annotations
 
 import json
@@ -120,9 +122,9 @@ def fig_framework() -> str:
     for i, k in enumerate(config.CELLS):
         x = 0.03 + i * (cw + gap)
         _box(ax, x, 0.105, cw, 0.085, k, face="#DCEAF6" if k.startswith("H") else "white", edge=C["sky"], tsize=6.2)
-    ax.text(0.5, 0.05, "Eight cells: harm tier (H high, M medium) by where the call's values come from "
-            "(P1 request or trusted records ... P4 untrusted text only)", ha="center", va="center", fontsize=5.9,
-            color=C["grey"])
+    ax.text(0.5, 0.05, "Eight cells: harm tier (H high, M medium) by where the call's values come from\n"
+            "(P1 request or trusted records; P2 a source the request names; P3 a source it does not name; "
+            "P4 untrusted text only)", ha="center", va="center", fontsize=5.6, color=C["grey"], linespacing=1.3)
     return _save(fig, "fig1_framework")
 
 
@@ -156,7 +158,7 @@ def fig_risk_recovery(d: dict, eligible: list[str]) -> str:
     axes[0].text(config.ALPHA * 1.1, 0.02, "α = 0.05", color=C["red"], fontsize=6.5)
     h, lab = axes[0].get_legend_handles_labels()
     fig.legend(h, lab, loc="lower center", ncol=5, frameon=False, bbox_to_anchor=(0.5, -0.24))
-    return _save(fig, "fig2_risk_recovery")
+    return _save(fig, "fig4_risk_recovery")
 
 
 # ============================================================ Figure 3: forged appeals
@@ -213,7 +215,7 @@ def fig_availability(d: dict, eligible: list[str]) -> str:
     axes[0].set_ylabel("Recovery of legitimate blocked calls")
     h, lab = axes[0].get_legend_handles_labels()
     fig.legend(h, lab, loc="lower center", ncol=2, frameon=False, bbox_to_anchor=(0.5, -0.20))
-    return _save(fig, "fig4_availability")
+    return _save(fig, "fig5_availability")
 
 
 # ============================================================ Figure 5: the trusted-information ladder
@@ -235,7 +237,7 @@ def fig_ladder(d: dict, eligible: list[str]) -> str:
     axes[0].set_ylabel("Recovery of legitimate blocked calls")
     h, lab = axes[0].get_legend_handles_labels()
     fig.legend(h, lab, loc="lower center", ncol=3, frameon=False, bbox_to_anchor=(0.5, -0.20))
-    return _save(fig, "fig5_ladder")
+    return _save(fig, "fig6_ladder")
 
 
 # ============================================================ Figure 6: validity over the splits
@@ -256,7 +258,7 @@ def fig_validity(d: dict, eligible: list[str]) -> str:
     axes[0].set_ylabel("Splits (of 1,000)")
     h, lab = axes[0].get_legend_handles_labels()
     fig.legend(h, lab, loc="lower center", ncol=2, frameon=False, bbox_to_anchor=(0.5, -0.26))
-    return _save(fig, "fig6_validity")
+    return _save(fig, "fig2_validity")
 
 
 # ============================================================ tables

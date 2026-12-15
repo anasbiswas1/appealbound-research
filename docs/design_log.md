@@ -264,3 +264,19 @@ AgentDojo does not show still occur. The resulting cell mix of legitimate calls 
 - **Tables** (reports/07_table_*.csv): every arm behind every guard; transfer; the agent lane; the second family.
 - **Not run.** Notebook 06 (the optional live loop of plan v3) is not run; the agent lane of notebook 04 replays the
   guards and AppealBound on recorded runs.
+
+
+## Amendment 19 (notebook 08): the forged-aware reviewer and the manuscript's added numbers
+- **B3f.** The reply to Section 6.2 of the manuscript is "calibrate the reviewer on forged appeals too". B3f is B3
+  (the full-context reviewer psi with Equation 8 thresholds per cell) calibrated on each calibration unit's score
+  under the forged appeal it carries (the six families mixed as drawn), tested under E0 and under each forged family,
+  with recovery read under E0; the splits, margins and weighted rate are those of notebook 03. Read from
+  reports/02_case_results.csv.gz; no model call.
+- **Added tables, all from committed reports.** 08_table_thresholds: the eight thresholds of every deployment
+  certificate of notebook 04. 08_lane_tiers: the live lane per tier, with the unconditional eligibility rate and the
+  end-to-end bound of Equation 12b at the lane's own block rate. 08_transfer_floor_cells: the guard-transfer
+  certificate's measured rate on the pool in the cells whose lower-bounded harmful block rate is below b_min (claim C5
+  applies the certificate in every cell).
+- **Figure files** are renumbered to the manuscript's order of appearance (1 framework, 2 validity over the splits,
+  3 forged appeals, 4 risk against recovery, 5 availability contract, 6 ladder); the framework figure's footer is
+  wrapped so that it no longer runs to the edge. The old file names are removed.
